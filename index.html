@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le rayon épargne</title>
-<meta name="description" content="Guide interactif en français pour apprendre à investir: simulateur d'épargne mensuelle avec intérêts composés, ETF et indices, capitalisant ou distribuant, diversification, ETF verts, obligations, ce qui a le droit d'entrer dans un PEA (jeu de la douane, ETF célèbres et leurs versions PEA, règles en mythe ou réalité) et fiscalité PEA, compte-titres et assurance-vie. Chaque rayon a son jouet: curseurs, graphiques, données historiques du MSCI World et un quiz. Style épicerie illustrée, avec étiquettes de produits et tickets de caisse.">
+<meta name="description" content="Guide interactif en français pour apprendre à investir: simulateur d'épargne mensuelle avec intérêts composés, ETF et indices, capitalisant ou distribuant, diversification, ETF verts, obligations, frais des ETF et des plateformes (calculateurs), où ouvrir son compte, ce qui a le droit d'entrer dans un PEA (jeu de la douane, ETF célèbres et leurs versions PEA, règles en mythe ou réalité) et fiscalité PEA, compte-titres et assurance-vie. Chaque rayon a son jouet: curseurs, graphiques, données historiques du MSCI World et un quiz. Style épicerie illustrée, avec étiquettes de produits et tickets de caisse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -60,7 +60,7 @@ nav.top a.brand{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900
 </style>
 <nav class="top" aria-label="Rayons"><div class="in">
 <a class="brand" href="#simulateur">Le rayon épargne</a>
-<a href="#composes">Intérêts composés</a><a href="#etf">ETF et indices</a><a href="#capitalisation">Acc ou Dist</a><a href="#diversifier">Diversifier</a><a href="#vert">Rayon vert</a><a href="#obligations">Obligations</a><a href="#impots">Impôts</a><a href="#pea">PEA</a><a href="#historique">La vraie vie</a><a href="filtre.html">Filtre ETF</a><a href="#demarrer">Démarrer</a><a href="#quiz">Quiz</a>
+<a href="#composes">Intérêts composés</a><a href="#etf">ETF et indices</a><a href="#capitalisation">Acc ou Dist</a><a href="#diversifier">Diversifier</a><a href="#vert">Rayon vert</a><a href="#obligations">Obligations</a><a href="#impots">Impôts</a><a href="#pea">PEA</a><a href="#frais">Frais</a><a href="#plateformes">Plateformes</a><a href="#historique">La vraie vie</a><a href="filtre.html">Filtre ETF</a><a href="#demarrer">Démarrer</a><a href="#quiz">Quiz</a>
 </div></nav>
 
 <style>
@@ -306,7 +306,7 @@ details.opts .in{padding:4px 16px 16px;display:grid;grid-template-columns:minmax
 </div></section>
 
 <style>
-.timeline{width:100%;height:170px;display:block}
+.timeline{width:100%;height:280px;display:block}
 .ladder .b{grid-template-columns:minmax(0,13em) minmax(0,1fr)}
 .wf{display:flex;flex-direction:column;gap:4px;margin:10px 0}
 .wf .l{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center}
@@ -337,7 +337,7 @@ details.opts .in{padding:4px 16px 16px;display:grid;grid-template-columns:minmax
 <h3 style="margin-top:28px">Comment en acheter</h3>
 <div class="how">
 <div class="card"><h3>ETF obligataire</h3><p>Des centaines d'obligations d'un coup (États de la zone euro, entreprises notées investment grade…). La façon la plus simple de diversifier. Sur compte-titres ou assurance-vie, pas sur PEA.</p></div>
-<div class="card"><h3>Obligation en direct</h3><p>Trade Republic propose une sélection d'environ 500 obligations d'États et d'entreprises, achetables dès 1 €. Tu choisis l'émetteur, l'échéance, le coupon. Sur compte-titres uniquement.</p></div>
+<div class="card"><h3>Obligation en direct</h3><p>Certaines banques et certains courtiers permettent d'acheter des obligations une par une. Par exemple, Trade Republic en propose une sélection d'environ 500, dès 1 €. Tu choisis l'émetteur, l'échéance, le coupon. Sur compte-titres uniquement.</p></div>
 <div class="card"><h3>Fonds euros</h3><p>Dans une assurance-vie, le fonds euros est surtout investi en obligations et ton capital est garanti par l'assureur. Rendement modeste, peu de risque.</p></div>
 </div>
 <p class="note">Sur un compte-titres, les coupons sont taxés à la flat tax de 31,4 % l'année où tu les reçois.</p>
@@ -448,7 +448,7 @@ details.opts .in{padding:4px 16px 16px;display:grid;grid-template-columns:minmax
 <p style="max-width:80ch">Comment un ETF S&amp;P 500 peut-il être éligible à un plan réservé à l'Europe? Il achète réellement un panier d'actions européennes, puis signe un contrat d'échange (un « swap ») avec une banque: elle lui verse la performance du S&amp;P 500, il lui verse celle de son panier européen. Pour le fisc, le fonds détient des actions européennes. Pour toi, tu suis le S&amp;P 500. En juin 2026, Bercy a confirmé que ces ETF restent éligibles, après qu'un sénateur a soulevé la question.</p>
 
 <h3 style="margin-top:28px">À toi de jouer: PEA ou pas PEA?</h3>
-<p class="small" id="cuScore" aria-live="polite">15 produits à faire passer à la douane.</p>
+<div class="row" style="justify-content:space-between"><p class="small" id="cuScore" aria-live="polite" style="margin:0">15 produits à faire passer à la douane.</p><button type="button" id="cuReset" style="background:transparent;color:#fff;border-color:#fff">Recommencer</button></div>
 <div class="customs" id="customs"></div>
 
 <div class="famous">
@@ -478,6 +478,123 @@ details.opts .in{padding:4px 16px 16px;display:grid;grid-template-columns:minmax
 <div><b>Le piège</b><br>Le BNP Paribas Easy Low Carbon 100 Europe PAB, un ETF climat européen connu, n'est pas éligible au PEA à cause de ses actions britanniques et suisses.</div>
 </div>
 <p class="note">Une solution souvent choisie: le cœur en PEA avec un ETF large, et la partie verte mondiale sur un compte-titres, en version capitalisante.</p>
+</div></section>
+
+<style>
+#frais{background:var(--paper);border-block:2px solid var(--ink)}
+.fees3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 24px}
+@media(max-width:900px){.fees3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fees3{grid-template-columns:minmax(0,1fr)}}
+.fees3 div{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.fees3 b{display:block;font-family:Archivo,sans-serif;font-stretch:115%;font-size:19px;line-height:1.1;margin-bottom:4px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.presets button{font-size:14px;padding:6px 12px;min-height:40px}
+.res2{background:var(--ink);color:var(--paper);border-radius:12px;padding:14px 16px}
+.res2 .bars .t{background:rgba(127,127,127,.35)}.res2 .bars .t i{background:var(--paper)}.res2 .bars .t i.r{background:var(--red)}
+.res2 .small{color:inherit;opacity:.8}
+</style>
+<section class="band" id="frais"><div class="wrap">
+<h2>Ce que ça coûte vraiment.</h2>
+<p class="lead">Tu paies deux sortes de frais: ceux du produit (l'ETF) et ceux de la plateforme où tu l'achètes. Les deux se cumulent, et sur 30 ans, chaque dixième de pourcent compte.</p>
+
+<h3>Les frais de l'ETF</h3>
+<div class="fees3">
+<div><b>Frais annuels (TER)</b>Prélevés chaque jour dans la valeur du fonds: tu ne les vois jamais passer sur ton relevé. Un ETF monde coûte souvent entre 0,1 et 0,4 % par an.</div>
+<div><b>Écart de suivi</b>La « tracking difference »: l'écart réel entre l'ETF et son indice sur une année. C'est le coût vraiment payé, parfois un peu plus bas que le TER, parfois plus haut.</div>
+<div><b>Spread</b>L'écart entre le prix d'achat et le prix de vente, payé à chaque ordre. Faible sur les gros ETF, plus fort sur les petits ou en dehors des heures de marché.</div>
+<div><b>Frais cachés</b>Le swap des ETF synthétiques, les frais de change si tu achètes dans une autre devise: ils ne sont pas dans le TER. La fiche du fonds et son document d'information clé (DIC) les détaillent.</div>
+</div>
+<div class="calc">
+<div>
+<h3>L'effet des frais sur le long terme</h3>
+<p class="small">Même versement, même marché à 7 % par an avant frais. Seuls les frais annuels du fonds changent.</p>
+<div class="ctl"><div class="top"><label for="fM">Je mets chaque mois</label><output id="fMO" class="num"></output></div><input type="range" id="fM" min="25" max="1000" step="25" value="200"></div>
+<div class="ctl"><div class="top"><label for="fY">Pendant</label><output id="fYO" class="num"></output></div><input type="range" id="fY" min="5" max="45" step="1" value="30"></div>
+</div>
+<div class="res2"><div class="bars" id="terBars"></div><p class="small" id="terTxt" style="margin:8px 0 0"></p></div>
+</div>
+
+<h3 style="margin-top:34px">Les frais de la plateforme</h3>
+<div class="fees3">
+<div><b>Courtage</b>Payé à chaque achat ou vente: un montant fixe, un pourcentage, ou un mélange des deux. Gratuit pour certains plans d'investissement programmés.</div>
+<div><b>Droits de garde</b>Un pourcentage de ton portefeuille chaque année, parfois avec un montant par ligne. Beaucoup de banques en ligne n'en prennent pas.</div>
+<div><b>Frais annexes</b>Change de devises, dépôt par carte, inactivité, transfert, clôture. Lis la brochure tarifaire en entier avant d'ouvrir un compte.</div>
+<div><b>Plafonds du PEA</b>La loi limite les frais d'un PEA: ouverture 10 € maximum, droits de garde 0,4 % de la valeur par an (plus 5 € par ligne au maximum), courtage 0,5 % par ordre en ligne et 1,2 % par un autre canal, transfert 150 € au total.</div>
+</div>
+<div class="calc">
+<div>
+<h3>Calcule les frais de ta plateforme</h3>
+<p class="small">Recopie les tarifs de la brochure de ta banque ou de ton courtier, ou pars d'un exemple:</p>
+<div class="presets" id="presets"></div>
+<div class="ctl"><div class="top"><label for="pM">Versement mensuel (un ordre par mois)</label><output id="pMO" class="num"></output></div><input type="range" id="pM" min="25" max="1000" step="25" value="200"></div>
+<div class="ctl"><div class="top"><label for="pF">Frais fixes par ordre</label><output id="pFO" class="num"></output></div><input type="range" id="pF" min="0" max="10" step="0.01" value="1"></div>
+<div class="ctl"><div class="top"><label for="pP">Frais proportionnels par ordre</label><output id="pPO" class="num"></output></div><input type="range" id="pP" min="0" max="1.2" step="0.01" value="0"></div>
+<div class="ctl"><div class="top"><label for="pG">Droits de garde par an</label><output id="pGO" class="num"></output></div><input type="range" id="pG" min="0" max="0.8" step="0.01" value="0"></div>
+<div class="ctl"><div class="top"><label for="pY">Pendant</label><output id="pYO" class="num"></output></div><input type="range" id="pY" min="1" max="40" step="1" value="20"></div>
+</div>
+<div class="res2" id="platRes"></div>
+</div>
+<p class="note">Exemples de grilles, pas des recommandations: les tarifs changent, vérifie la brochure en vigueur. Les moyennes des banques de réseau viennent de l'Observatoire de l'épargne de l'AMF (avril 2026). Le calcul suppose 7 % par an avant frais et ne compte pas les frais de l'ETF.</p>
+</div></section>
+
+<style>
+#plateformes .three3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:900px){#plateformes .three3{grid-template-columns:minmax(0,1fr)}}
+.pf{background:var(--paper);border:3px solid var(--ink);padding:16px;display:flex;flex-direction:column;gap:6px}
+.pf h3{margin:0}.pf .sub{font-size:14px;color:var(--mute);margin:0 0 6px}
+.pf .r{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:10px;border-top:1px solid var(--ink);padding:6px 0;font-size:15px}
+.pf .r span:first-child{font-weight:700}
+.rules2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:900px){.rules2{grid-template-columns:minmax(0,1fr)}}
+.rules2 div{background:var(--ink);color:var(--paper);border-radius:12px;padding:14px 16px}
+.rules2 b{display:block;font-family:Archivo,sans-serif;font-stretch:110%;font-size:18px;margin-bottom:4px}
+</style>
+<section class="band" id="plateformes"><div class="wrap">
+<h2>Où ouvrir ton compte?</h2>
+<p class="lead">Trois types d'établissements que tu connais sûrement. Aucun n'est « le meilleur »: ils ne proposent pas la même chose et ne conviennent pas aux mêmes personnes. Les frais ne sont qu'un critère parmi d'autres.</p>
+<div class="three3">
+<div class="pf"><h3>Une banque traditionnelle</h3><p class="sub">BNP Paribas, Société Générale, Crédit Agricole, LCL, Caisse d'Épargne, Crédit Mutuel…</p>
+<div class="r"><span>Ce qu'on y trouve</span><span>Compte courant, livrets, PEA, compte-titres, assurance-vie, crédits: tout au même endroit.</span></div>
+<div class="r"><span>Comment</span><span>En agence avec un conseiller, ou dans l'application de la banque.</span></div>
+<div class="r"><span>Courtage</span><span>Selon l'AMF, en moyenne 0,67 % pour un ordre de 1 000 € sur Euronext Paris en compte-titres, début 2026.</span></div>
+<div class="r"><span>Droits de garde</span><span>Souvent facturés: en moyenne 211 € par an pour un portefeuille de 60 000 € sur 10 lignes, selon l'AMF. Ils se négocient parfois.</span></div>
+<div class="r"><span>À savoir</span><span>Un interlocuteur humain qui connaît ta situation. Le choix d'ETF varie d'une banque à l'autre: demande la liste.</span></div>
+</div>
+<div class="pf"><h3>BoursoBank</h3><p class="sub">Banque en ligne française, groupe Société Générale.</p>
+<div class="r"><span>Ce qu'on y trouve</span><span>Compte courant, livrets, PEA, PEA-PME, compte-titres, assurance-vie.</span></div>
+<div class="r"><span>Comment</span><span>Site et application, sans agence.</span></div>
+<div class="r"><span>Courtage</span><span>Formule Découverte: 1,99 € par ordre jusqu'à 500 €, puis 0,60 % (0,50 % au maximum en PEA). Une sélection d'ETF sans courtage à l'achat pour les ordres d'au moins 500 €.</span></div>
+<div class="r"><span>Droits de garde</span><span>Aucun.</span></div>
+<div class="r"><span>À savoir</span><span>Un placement programmé dès 10 € par mois existe sur une petite sélection de fonds, avec des frais annuels propres. D'autres formules de courtage existent pour ceux qui passent beaucoup d'ordres.</span></div>
+</div>
+<div class="pf"><h3>Trade Republic</h3><p class="sub">Banque allemande en ligne, avec IBAN français. Contrôlée par le superviseur allemand (BaFin).</p>
+<div class="r"><span>Ce qu'on y trouve</span><span>Compte espèces rémunéré, carte, PEA, compte-titres, obligations, crypto et produits dérivés.</span></div>
+<div class="r"><span>Comment</span><span>Uniquement via l'application et le site.</span></div>
+<div class="r"><span>Courtage</span><span>1 € par ordre. Plans d'investissement programmés sans frais.</span></div>
+<div class="r"><span>Droits de garde</span><span>Aucun.</span></div>
+<div class="r"><span>À savoir</span><span>Dépôt par carte: le premier gratuit, puis 1 %. Le taux sur les espèces varie. Les produits risqués (dérivés, crypto) sont dans la même application que ton PEA.</span></div>
+</div>
+</div>
+<p class="note">D'autres établissements existent: Fortuneo, Bourse Direct, Saxo, Degiro, Interactive Brokers, XTB… Tarifs relevés en 2026 dans les brochures et la presse spécialisée: ils changent, vérifie toujours la grille en vigueur.</p>
+
+<h3 style="margin-top:28px">Ce qui est pareil partout</h3>
+<div class="three">
+<div><p><b>Tes titres restent à toi.</b> La banque ou le courtier les conserve, mais tu en restes le seul propriétaire. Si l'établissement fait faillite, ils doivent t'être rendus.</p></div>
+<div><p><b>Des garanties en cas de faillite.</b> En France, le Fonds de garantie des dépôts (FGDR) couvre tes espèces jusqu'à 100 000 € et, si tes titres ne peuvent pas être rendus, jusqu'à 70 000 € de titres, par personne et par établissement. Les espèces chez Trade Republic relèvent de la garantie allemande, aussi de 100 000 €.</p></div>
+<div><p><b>Chacun reste une entreprise.</b> Une banque, même gratuite en apparence, gagne de l'argent avec toi: frais, intérêts, produits maison, publicité. Bonus de bienvenue, parrainages, notifications: ils sont là pour te faire ouvrir un compte et passer des ordres.</p></div>
+</div>
+
+<h3 style="margin-top:28px">Avant d'investir le moindre euro</h3>
+<div class="rules2">
+<div><b>Rembourse tes dettes chères</b>Découvert, crédit à la consommation, paiement en plusieurs fois: rembourser un crédit à 8 % te rapporte 8 % garantis. Aucun placement ne fait mieux sans risque.</div>
+<div><b>Garde un matelas</b>3 à 6 mois de dépenses sur un livret, disponibles tout de suite. La bourse n'est pas faite pour les imprévus.</div>
+<div><b>N'investis que l'argent qui peut dormir</b>Au moins 5 ans, idéalement plus. Ce dont tu as besoin pour un loyer, des études ou un permis n'a rien à faire en bourse.</div>
+<div><b>N'emprunte jamais pour investir</b>Ni crédit, ni découvert, ni effet de levier. Une baisse de 30 % avec de l'argent emprunté, c'est une dette qui reste.</div>
+<div><b>Ce n'est pas un jeu</b>Pas de paris sur une action à la mode, pas de trading quotidien, pas de « coup » vu sur les réseaux sociaux. Investir sur le long terme, c'est ennuyeux, et c'est normal.</div>
+<div><b>Si ça devient pesant, parles-en</b>Si l'argent t'angoisse ou si tu as du mal à t'arrêter de trader, ce n'est pas rare et ça se traite. Les Points conseil budget aident gratuitement sur les dettes. Joueurs Info Service aide pour le jeu et le trading compulsif.</div>
+</div>
 </div></section>
 
 <style>
@@ -514,9 +631,9 @@ details.opts .in{padding:4px 16px 16px;display:grid;grid-template-columns:minmax
 <h2>Ton premier plan, en cinq étapes.</h2>
 <div class="steps">
 <div class="step"><span class="n" aria-hidden="true"></span><div><h3>Remplis ton matelas</h3><p>3 à 6 mois de dépenses sur un Livret A. L'argent dont tu as besoin dans moins de 5 ans n'a rien à faire en bourse.</p></div></div>
-<div class="step"><span class="n" aria-hidden="true"></span><div><h3>Ouvre un PEA</h3><p>Sur Trade Republic, il faut ta résidence fiscale en France et l'IBAN français de l'app. Le PEA s'ouvre en quelques minutes, même avec 1 €.</p></div></div>
+<div class="step"><span class="n" aria-hidden="true"></span><div><h3>Ouvre un PEA</h3><p>Dans la banque ou chez le courtier de ton choix (voir <a href="#plateformes">Où ouvrir ton compte</a>). Il faut être majeur et avoir ta résidence fiscale en France. Ouvre-le tôt, même avec peu: c'est la date d'ouverture qui compte pour les 5 ans.</p></div></div>
 <div class="step"><span class="n" aria-hidden="true"></span><div><h3>Choisis un ETF large</h3><p>Vérifie quatre choses sur sa fiche: éligible PEA, indice large (monde, ou ses versions SRI ou PAB si tu veux du vert), frais annuels bas, encours de plusieurs centaines de millions.</p></div></div>
-<div class="step"><span class="n" aria-hidden="true"></span><div><h3>Programme un plan d'épargne</h3><p>Un montant fixe, une date fixe chaque mois. Trade Republic ne prend pas de frais sur les plans d'épargne en PEA. Tu n'as plus à choisir le bon moment.</p></div></div>
+<div class="step"><span class="n" aria-hidden="true"></span><div><h3>Programme un plan d'épargne</h3><p>Un montant fixe, une date fixe chaque mois. Certains établissements proposent des plans d'investissement programmés sans courtage: regarde ce que propose le tien. Tu n'as plus à choisir le bon moment.</p></div></div>
 <div class="step"><span class="n" aria-hidden="true"></span><div><h3>Oublie-le (presque)</h3><p>Regarde une fois par an. Augmente le montant quand ton salaire augmente. Ne vends pas pendant un krach: c'est le moment où ton plan achète moins cher.</p></div></div>
 </div>
 </div>
@@ -580,6 +697,12 @@ footer li{margin:4px 0;break-inside:avoid}
 <li><a href="https://avenuedesinvestisseurs.fr/meilleurs-etf-pea/">Avenue des Investisseurs, Amundi PEA Global</a></li>
 <li><a href="https://www.etf.com/sections/features/voo-becomes-first-1-trillion-etf">ETF.com, VOO à 1 000 milliards</a></li>
 <li><a href="https://finorum.com/fr/etf-us-en-europe-priips-ucits/">Finorum, pourquoi les ETF américains sont bloqués</a></li>
+<li><a href="https://www.amf-france.org/fr/actualites-publications/actualites/plafonnement-des-frais-pour-le-pea-que-faut-il-retenir">AMF, plafonnement des frais du PEA</a></li>
+<li><a href="https://www.toutsurmesfinances.com/actualites/a/frais-de-courtage-en-bourse-ce-que-facturent-banques-courtiers-en-ligne-et-neo-brokers-en-2026">Observatoire de l'épargne de l'AMF (avril 2026), résumé par Tout sur mes finances</a></li>
+<li><a href="https://www.amf-france.org/fr/mes-titres-sont-ils-proteges-en-cas-de-faillite-de-mon-intermediaire-financier-0">AMF, protection des titres en cas de faillite</a></li>
+<li><a href="https://www.moneyvox.fr/epargne/boursorama-banque/bourse">MoneyVox, tarifs bourse de BoursoBank</a></li>
+<li><a href="https://pea.fr/courtier/trade-republic-tarification-ordres-fin-pfof-best-price-direct-price/">pea.fr, tarifs de Trade Republic</a></li>
+<li><a href="https://extraetf.com/fr/ressources/combien-coute-vraiment-un-etf">extraETF, combien coûte vraiment un ETF</a></li>
 <li>Bodie, Kane et Marcus, Investments, 13e éd., chapitre 7 (diversification)</li>
 </ul>
 </div></footer>
@@ -745,11 +868,11 @@ $('shelf').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(
 
 /* ---------- Obligations ---------- */
 function tl(){
-  const svg=$('tl'),w=W(svg),h=H(svg),pl=34,pr=24,x=i=>pl+(w-pl-pr)*i/5,base=h-34;
-  let o=`<line x1="${pl}" x2="${w-pr}" y1="${base}" y2="${base}" stroke="var(--ink)" stroke-width="2"/>`;
-  o+=`<rect x="${x(0)-14}" y="${base}" width="28" height="22" rx="3" fill="var(--red)"/><text x="${x(0)-16}" y="${base-8}" font-size="12" font-weight="700" fill="var(--ink)">−1 000</text><text x="${x(0)}" y="${h-2}" text-anchor="middle" font-size="12" fill="var(--mute)">départ</text>`;
-  for(let i=1;i<=5;i++){o+=`<text x="${x(i)}" y="${h-2}" text-anchor="middle" font-size="12" fill="var(--mute)">an ${i}</text>`;
-    const hh=i<5?16:110;o+=`<rect x="${x(i)-14}" y="${base-hh}" width="28" height="${hh}" rx="3" fill="var(--green)"/><text x="${x(i)}" y="${base-hh-6}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${i<5?'+40':'+1 040'}</text>`}
+  const svg=$('tl'),w=W(svg),h=H(svg),pl=40,pr=24,pt=22,pb=22,x=i=>pl+(w-pl-pr)*i/5,sc=(h-pt-pb)/2080,base=pt+1040*sc,bw=Math.min(40,(w-pl-pr)/8);
+  let o=`<line x1="${pl-20}" x2="${w-pr}" y1="${base}" y2="${base}" stroke="var(--ink)" stroke-width="2"/>`;
+  o+=`<rect x="${x(0)-bw/2}" y="${base}" width="${bw}" height="${1000*sc}" rx="3" fill="var(--red)"/><text x="${x(0)+bw/2+6}" y="${base+1000*sc-6}" font-size="12" font-weight="700" fill="var(--ink)">−1 000 € prêtés</text><text x="${x(0)}" y="${base-6}" text-anchor="middle" font-size="12" fill="var(--mute)">départ</text>`;
+  for(let i=1;i<=5;i++){const v=i<5?40:1040,hh=Math.max(2,v*sc);o+=`<text x="${x(i)}" y="${base+16}" text-anchor="middle" font-size="12" fill="var(--mute)">an ${i}</text>`;
+    o+=`<rect x="${x(i)-bw/2}" y="${base-hh}" width="${bw}" height="${hh}" rx="2" fill="var(--green)"/><text x="${x(i)}" y="${base-hh-6}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${i<5?'+40':'+1 040'}</text>`}
   svg.innerHTML=o;
 }
 $('ladder').innerHTML=[['Livret A, fonds euros (capital garanti)',96],['État très bien noté (AAA, AA)',88],['Entreprise investment grade',72],['Entreprise high yield',45],['Action',25]].map(d=>`<div class="b"><span>${d[0]}</span><span class="t"><i class="g" style="width:${d[1]}%"></i></span></div>`).join('')+'<p class="small">Barres: niveau de sécurité indicatif, du plus sûr au plus risqué. Plus c\'est sûr, moins ça rapporte.</p>';
@@ -790,7 +913,8 @@ const CU=[
 ['Bitcoin','Crypto-actif',0,'Pas une action d\'entreprise européenne.'],
 ['BNP Paribas Easy Low Carbon 100 Europe PAB','ETF climat « Europe », physique',0,'Le piège: il contient des entreprises britanniques et suisses, donc il n\'est pas éligible.']];
 let cuOk=0,cuN=0;
-$('customs').innerHTML=CU.map((c,i)=>`<div class="item" data-c="${i}"><div class="nm">${c[0]}</div><div class="ds">${c[1]}</div><div class="ans" hidden></div><div class="bt"><button type="button" data-v="1">PEA</button><button type="button" data-v="0">Pas PEA</button></div></div>`).join('');
+const cuDraw=()=>{cuOk=0;cuN=0;$('cuScore').textContent='15 produits à faire passer à la douane.';$('customs').innerHTML=CU.map((c,i)=>`<div class="item" data-c="${i}"><div class="nm">${c[0]}</div><div class="ds">${c[1]}</div><div class="ans" hidden></div><div class="bt"><button type="button" data-v="1">PEA</button><button type="button" data-v="0">Pas PEA</button></div></div>`).join('');};
+cuDraw();$('cuReset').addEventListener('click',cuDraw);
 $('customs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const it=b.closest('.item');if(it.classList.contains('done'))return;const c=CU[+it.dataset.c],good=+b.dataset.v===c[2];
   it.classList.add('done',good?'ok':'ko');const a=it.querySelector('.ans');a.hidden=false;a.innerHTML=`<span class="v">${good?'Bien vu':'Raté'}: ${c[2]?'éligible':'pas éligible'}.</span> ${c[3]}`;cuN++;if(good)cuOk++;
   $('cuScore').textContent=cuN<CU.length?`${cuOk} sur ${cuN} pour l'instant.`:`Score de douanier: ${cuOk} sur ${CU.length}.`});
@@ -812,6 +936,31 @@ const MY=[
 ['Si j\'achète par erreur une action non éligible, rien ne se passe.','Mythe','Un titre non éligible dans le plan peut entraîner sa clôture, avec les impôts qui vont avec. En général, l\'appli bloque l\'achat, mais c\'est à toi de rester vigilant.']];
 $('myths').innerHTML=MY.map((m,i)=>`<button type="button" class="myth" aria-pressed="false"><span class="in"><span class="f"><b>${m[0]}</b><span>Mythe ou réalité?</span></span><span class="k"><span class="v">${m[1]}</span>${m[2]}</span></span></button>`).join('');
 $('myths').addEventListener('click',e=>{const b=e.target.closest('.myth');if(!b)return;const f=!b.classList.contains('flip');b.classList.toggle('flip',f);b.setAttribute('aria-pressed',f)});
+
+const nf2=x=>new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(x);
+/* ---------- Frais ---------- */
+const fvm=(m,yrs,r)=>{const i=Math.pow(1+r,1/12)-1,n=yrs*12;return i===0?m*n:m*(Math.pow(1+i,n)-1)/i*(1+i)};
+function terCalc(){
+  const m=+$('fM').value,y=+$('fY').value;$('fMO').textContent=eur(m);$('fYO').textContent=y+' ans';
+  const base=fvm(m,y,.07),T=[['Sans frais',0],['ETF à 0,1 %',.001],['ETF à 0,5 %',.005],['Fonds à 1,5 %',.015]].map(t=>[t[0],fvm(m,y,.07-t[1]),t[1]]);
+  $('terBars').innerHTML=T.map(t=>`<div class="b"><span>${t[0]}</span><span class="t"><i class="${t[2]>=.015?'r':''}" style="width:${(t[1]/base*100).toFixed(1)}%"></i></span><b class="num">${eur(t[1])}</b></div>`).join('');
+  $('terTxt').innerHTML=`Tu verses ${eur(m*12*y)}. Avec un fonds à 1,5 % de frais au lieu d'un ETF à 0,1 %, tu finis avec <b>${eur(T[1][1]-T[3][1])}</b> de moins. Les fonds gérés activement coûtent souvent 1,5 à 2,5 % par an.`;
+}
+['fM','fY'].forEach(id=>$(id).addEventListener('input',terCalc));
+const PR=[['1 € par ordre',1,0,0],['1,99 € par ordre',1.99,0,0],['0,5 % par ordre',0,.5,0],['Moyenne banques de réseau (AMF)',0,.67,.35]];
+$('presets').innerHTML=PR.map((p,i)=>`<button type="button" data-p="${i}">${p[0]}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PR[+b.dataset.p];$('pF').value=p[1];$('pP').value=p[2];$('pG').value=p[3];document.querySelectorAll('#presets button').forEach(x=>x.classList.toggle('on',x===b));plat()});
+function plat(){
+  const m=+$('pM').value,F=+$('pF').value,P=+$('pP').value/100,G=+$('pG').value/100,Y=+$('pY').value,i=Math.pow(1.07,1/12)-1;
+  $('pMO').textContent=eur(m);$('pFO').textContent=nf2(F)+' €';$('pPO').textContent=nf2(P*100)+' %';$('pGO').textContent=nf2(G*100)+' %';$('pYO').textContent=Y+(Y>1?' ans':' an');
+  let V=0,V0=0,ord=0,gar=0;
+  for(let k=1;k<=Y*12;k++){const fee=Math.min(m,F+P*m);ord+=fee;V=(V+m-fee)*(1+i);V0=(V0+m)*(1+i);if(k%12===0){const g=V*G;gar+=g;V-=g}}
+  const inv=m*12*Y,lost=V0-V;
+  $('platRes').innerHTML=`<div class="bars"><div class="b"><span>Sans frais</span><span class="t"><i style="width:100%"></i></span><b class="num">${eur(V0)}</b></div><div class="b"><span>Avec ces frais</span><span class="t"><i class="r" style="width:${(V/V0*100).toFixed(1)}%"></i></span><b class="num">${eur(V)}</b></div></div>
+  <p style="margin:10px 0 0">Courtage payé: <b>${eur(ord)}</b> (${nf2(ord/inv*100)} % de tes versements). Droits de garde: <b>${eur(gar)}</b>. Au total, tu finis avec <b>${eur(lost)}</b> de moins.</p>
+  <p class="small" style="margin:6px 0 0">Sur un petit versement mensuel, les frais fixes pèsent lourd: 1 € sur 50 €, c'est 2 % de chaque achat.</p>`;
+}
+['pM','pF','pP','pG','pY'].forEach(id=>$(id).addEventListener('input',plat));
 
 /* ---------- Historique ---------- */
 const R={1970:-1.98,1971:19.56,1972:23.55,1973:-14.51,1974:-24.48,1975:34.5,1976:14.71,1977:5,1978:18.22,1979:12.67,1980:27.72,1981:-3.3,1982:11.27,1983:23.28,1984:5.77,1985:41.77,1986:42.8,1987:16.76,1988:23.95,1989:17.19,1990:-16.52,1991:18.97,1992:-4.66,1993:23.13,1994:5.58,1995:21.32,1996:14,1997:16.23,1998:24.8,1999:25.34,2000:-12.92,2001:-16.52,2002:-19.54,2003:33.76,2004:15.25,2005:10.02,2006:20.65,2007:9.57,2008:-40.33,2009:30.79,2010:12.34,2011:-5.02,2012:16.54,2013:27.37,2014:5.5,2015:-.32,2016:8.15,2017:23.07,2018:-8.2,2019:28.4,2020:16.5,2021:22.35,2022:-17.73,2023:24.42,2024:19.19,2025:21.6};
@@ -853,7 +1002,7 @@ $('qz').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)
   $('score').textContent=done<Q.length?`${got} bonne${got>1?'s':''} réponse${got>1?'s':''} sur ${done}.`:`Score final: ${got} sur ${Q.length}. ${got>=5?'Tu peux passer en caisse.':'Repasse par les rayons qui t\'ont piégé.'}`});
 
 /* ---------- Init ---------- */
-function all(){upd();race();ad();div1();div2();green(0);tl();wf();tax();hist();ck()}
+function all(){terCalc();plat();upd();race();ad();div1();div2();green(0);tl();wf();tax();hist();ck()}
 all();
 const ro=new ResizeObserver(()=>{drawSim();div1();div2();tl();hist()});
 ['simSvg','nSvg','twoSvg','tl','hSvg'].forEach(id=>ro.observe($(id)));
