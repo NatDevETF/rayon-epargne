@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le rayon épargne</title>
+<meta name="description" content="Guide interactif en français pour apprendre à investir: simulateur d'épargne mensuelle avec intérêts composés, ETF et indices, capitalisant ou distribuant, diversification, ETF verts, obligations, ce qui a le droit d'entrer dans un PEA (jeu de la douane, ETF célèbres et leurs versions PEA, règles en mythe ou réalité) et fiscalité PEA, compte-titres et assurance-vie. Chaque rayon a son jouet: curseurs, graphiques, données historiques du MSCI World et un quiz. Style épicerie illustrée, avec étiquettes de produits et tickets de caisse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e3e1dd;--paper:#f7f6f3;--ink:#131313;--mute:#5b5954;--grey:#bdb9b2;--red:#ee3d17;--green:#13925a;--pack:#151515;--packink:#f7f6f3;--soft:#d3d0ca}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121211;--paper:#1d1c1a;--ink:#edebe6;--mute:#a4a099;--grey:#4b4945;--red:#ff5b37;--green:#35c47e;--pack:#edebe6;--packink:#151515;--soft:#2a2926}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121211;--paper:#1d1c1a;--ink:#edebe6;--mute:#a4a099;--grey:#4b4945;--red:#ff5b37;--green:#35c47e;--pack:#edebe6;--packink:#151515;--soft:#2a2926}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",Inter,sans-serif;font-stretch:125%;font-weight:800;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.6vw,56px)}h2{font-size:clamp(30px,4.4vw,48px)}h3{font-size:clamp(19px,2.2vw,23px);font-stretch:110%}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
+label{font-weight:600;font-size:15px}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);background:transparent;margin:0}
+input[type=number]{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink)}
+button{font:inherit;font-weight:700;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover{background:var(--soft)}button.on,button.primary{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl{margin-bottom:10px}.ctl .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.ctl output{font-weight:700;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:800;padding:2px 10px;border-radius:6px;font-family:Archivo,sans-serif;font-stretch:110%}
+.small{font-size:14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+svg text{font-family:Inter,system-ui,sans-serif}
+.label{border:3px solid var(--ink);background:var(--paper);padding:12px 14px;font-size:15px}
+.label h4{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:22px;margin:0;border-bottom:8px solid var(--ink);padding-bottom:4px}
+.label .r{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ink);padding:5px 0}
+.label .r.th{border-bottom:4px solid var(--ink)}
+.label .r b{font-variant-numeric:tabular-nums}
+.bars .b{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0}
+.bars .t{height:26px;background:var(--soft);border-radius:6px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--ink);transition:width .5s}
+.bars .t i.g{background:var(--green)}.bars .t i.r{background:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav.top .in{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none;align-items:center}
+nav.top .in::-webkit-scrollbar{display:none}
+nav.top a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;border:2px solid transparent;white-space:nowrap}
+nav.top a:hover{border-color:var(--ink)}
+nav.top a.brand{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:16px;background:var(--ink);color:var(--bg)}
+</style>
+<nav class="top" aria-label="Rayons"><div class="in">
+<a class="brand" href="#simulateur">Le rayon épargne</a>
+<a href="#composes">Intérêts composés</a><a href="#etf">ETF et indices</a><a href="#capitalisation">Acc ou Dist</a><a href="#diversifier">Diversifier</a><a href="#vert">Rayon vert</a><a href="#obligations">Obligations</a><a href="#impots">Impôts</a><a href="#pea">PEA</a><a href="#historique">La vraie vie</a><a href="filtre.html">Filtre ETF</a><a href="#demarrer">Démarrer</a><a href="#quiz">Quiz</a>
+</div></nav>
+
+<style>
+#simulateur{padding-top:clamp(24px,3vw,44px)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1 span{display:block}
+.guess{background:var(--pack);color:var(--packink);border-radius:14px;padding:16px 18px;margin:16px 0}
+.guess input[type=range]{accent-color:var(--red)}
+.guess p{margin:0 0 6px}
+.guess .res{font-weight:600;margin-top:8px}
+.chartbox{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:12px 12px 6px}
+#simSvg{width:100%;height:clamp(260px,42vw,420px);display:block}
+.totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:10px;background:var(--ink);border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.totals div{background:var(--paper);padding:10px 12px}
+.totals span{display:block;font-size:13px;color:var(--mute)}
+.totals b{font-family:Archivo,sans-serif;font-stretch:110%;font-size:clamp(17px,2vw,24px);font-variant-numeric:tabular-nums}
+.totals .net{background:var(--red);color:#fff}.totals .net span{color:#fff}
+@media(max-width:560px){.totals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+details.opts{margin-top:14px;border:2px solid var(--ink);border-radius:12px;background:var(--paper)}
+details.opts summary{cursor:pointer;font-weight:700;padding:12px 16px;min-height:44px}
+details.opts .in{padding:4px 16px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 20px}
+@media(max-width:600px){details.opts .in{grid-template-columns:minmax(0,1fr)}}
+.seg{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;width:max-content;max-width:100%}
+.seg button{border:0;border-radius:0;min-height:40px;padding:6px 14px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}
+.chk input{width:22px;height:22px;accent-color:var(--red)}
+</style>
+<section class="band" id="simulateur"><div class="wrap hero">
+<div>
+<h1><span>Ton épargne,</span><span>rayon par rayon.</span></h1>
+<p class="lead">Un guide à manipuler pour comprendre les intérêts composés, les ETF, la diversification, les obligations et les impôts avant d'ouvrir ton premier plan d'investissement.</p>
+<div class="ctl"><div class="top"><label for="m">Je mets chaque mois</label><output id="mO" class="num"></output></div><input type="range" id="m" min="10" max="1000" step="10" value="100"></div>
+<div class="ctl"><div class="top"><label for="yrs">Pendant</label><output id="yrsO" class="num"></output></div><input type="range" id="yrs" min="1" max="45" step="1" value="30"></div>
+<div class="ctl"><div class="top"><label for="r">Rendement moyen par an</label><output id="rO" class="num"></output></div><input type="range" id="r" min="0" max="12" step="0.5" value="7">
+<div class="row" role="group" aria-label="Scénarios"><button type="button" data-r="4">Prudent 4 %</button><button type="button" data-r="7">Central 7 %</button><button type="button" data-r="9">Optimiste 9 %</button></div></div>
+<div class="guess" id="guessBox">
+<p><b>Avant de regarder: combien tu crois avoir à la fin?</b></p>
+<div class="ctl"><div class="top"><label for="guess">Mon pari</label><output id="guessO" class="num"></output></div><input type="range" id="guess" min="0" max="300000" step="1000" value="60000"></div>
+<button type="button" class="primary" id="reveal" style="background:var(--red);border-color:var(--red);color:#fff">Révéler la courbe</button>
+<p class="res" id="guessRes" aria-live="polite"></p>
+</div>
+</div>
+<div>
+<div class="chartbox"><svg id="simSvg" role="img" aria-label="Évolution de l'épargne au fil des années"></svg></div>
+<div class="totals" id="totals"></div>
+<details class="opts" id="optsBox"><summary>Options: enveloppe, frais, inflation, krach, Livret A</summary><div class="in">
+<div class="ctl"><div class="top"><label for="init">Somme de départ</label><output id="initO" class="num"></output></div><input type="range" id="init" min="0" max="20000" step="500" value="0"></div>
+<div class="ctl"><div class="top"><label for="fee">Frais annuels de l'ETF</label><output id="feeO" class="num"></output></div><input type="range" id="fee" min="0" max="1.5" step="0.05" value="0.2"></div>
+<div><label>Enveloppe</label><div class="seg" role="group" aria-label="Enveloppe"><button type="button" id="envPEA" class="on">PEA</button><button type="button" id="envCTO">Compte-titres</button></div></div>
+<div><label>Type d'ETF (compte-titres)</label><div class="seg" role="group" aria-label="Type d'ETF"><button type="button" id="kAcc" class="on">Capitalisant</button><button type="button" id="kDist">Distribuant</button></div></div>
+<label class="chk"><input type="checkbox" id="infl"> En euros d'aujourd'hui (inflation 2 %/an)</label>
+<label class="chk"><input type="checkbox" id="livret" checked> Comparer avec un Livret A à 1,7 %</label>
+<label class="chk"><input type="checkbox" id="crash"> Ajouter un krach de −40 %</label>
+<div class="ctl"><div class="top"><label for="crashY">Le krach arrive l'année</label><output id="crashYO" class="num"></output></div><input type="range" id="crashY" min="1" max="30" step="1" value="8"></div>
+</div></details>
+<p class="note">Simulation à rendement constant, sauf krach ajouté. Impôts calculés à la sortie avec les taux 2026. Les vrais marchés ne montent pas en ligne droite: va voir <a href="#historique">la vraie vie</a>.</p>
+</div>
+</div></section>
+
+<style>
+#composes{background:var(--paper);border-block:2px solid var(--ink)}
+.formula{font-family:Archivo,sans-serif;font-stretch:100%;font-weight:700;font-size:clamp(18px,2.4vw,26px);background:var(--pack);color:var(--packink);border-radius:12px;padding:16px 18px;overflow-x:auto;white-space:nowrap}
+.formula small{display:block;font-family:Inter,sans-serif;font-weight:400;font-size:14px;white-space:normal;opacity:.8;margin-top:6px}
+.race .b{grid-template-columns:minmax(0,10em) minmax(0,1fr) auto}
+.big{font-family:Archivo,sans-serif;font-stretch:115%;font-weight:900;font-size:clamp(28px,4vw,44px);line-height:1;font-variant-numeric:tabular-nums}
+</style>
+<section class="band" id="composes"><div class="wrap grid2">
+<div>
+<h2>L'argent fait des petits, qui font des petits.</h2>
+<p>Les intérêts composés, c'est gagner des intérêts sur tes intérêts. La première année, 100 € à 7 % deviennent 107 €. La deuxième, les 7 % s'appliquent à 107 €, pas à 100 €. Au début ça ne se voit pas. Sur 30 ans, c'est la plus grosse partie du résultat.</p>
+<div class="formula">VF = M × ((1 + i)<sup>n</sup> − 1) ÷ i<small>VF: valeur finale. M: ce que tu verses chaque mois. i: rendement mensuel. n: nombre de mois. Le terme (1 + i)<sup>n</sup> est l'exponentielle qui fait tout le travail.</small></div>
+<p class="note">Règle de 72: divise 72 par le rendement annuel pour savoir en combien d'années ton argent double. À 7 %, environ tous les 10 ans.</p>
+</div>
+<div class="card race">
+<h3>Commencer à 21 ans ou plus tard?</h3>
+<p class="small">Deux personnes versent 100 € par mois à 7 % par an jusqu'à 65 ans. L'une commence à 21 ans. Tu choisis quand commence l'autre.</p>
+<div class="ctl"><div class="top"><label for="raceAge">Tu commences à</label><output id="raceAgeO" class="num"></output></div><input type="range" id="raceAge" min="22" max="45" step="1" value="31"></div>
+<div class="bars" id="raceBars"></div>
+<p id="raceTxt"></p>
+</div>
+</div></section>
+
+<style>
+.can{width:min(240px,60vw);display:block;margin:0 auto;cursor:pointer}
+.can .lid{transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-origin:150px 40px}
+.opened .can .lid{transform:translate(70px,-30px) rotate(28deg)}
+.dots{max-height:0;overflow:hidden;transition:max-height .8s}.opened .dots{max-height:2400px}
+.dots .grp{margin:10px 0}
+.dots .gl{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:4px}
+.dots .gd{display:flex;flex-wrap:wrap;gap:3px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--c);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1) var(--d)}
+.opened .dots i{transform:scale(1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips button{border-radius:8px;font-family:Archivo,sans-serif;font-stretch:105%;font-size:17px}
+.decode{background:var(--pack);color:var(--packink);border-radius:12px;padding:14px 16px;min-height:5.5em}
+</style>
+<section class="band" id="etf"><div class="wrap">
+<h2>Un ETF, c'est une boîte de conserve.</h2>
+<div class="grid2">
+<div>
+<p>Un <b>indice</b> est une liste d'entreprises, avec un poids pour chacune: le thermomètre d'un marché. Le MSCI World suit les grandes et moyennes entreprises de 23 pays développés. Tu ne peux pas acheter un thermomètre.</p>
+<p>Un <b>ETF</b> est un fonds coté en bourse qui copie cet indice. Tu achètes une part, et tu possèdes un petit morceau de chacune des entreprises de la liste, pour quelques euros et des frais annuels très bas.</p>
+<div id="etfBox">
+<svg class="can" id="can" viewBox="0 0 300 330" role="button" tabindex="0" aria-label="Ouvrir la boîte MSCI World">
+<ellipse cx="150" cy="310" rx="110" ry="14" fill="var(--soft)"/>
+<path d="M50 60 V280 Q150 310 250 280 V60 Z" fill="var(--red)"/>
+<path d="M50 60 V280 Q90 292 120 295 V66 Q80 64 50 60Z" fill="#000" opacity=".12"/>
+<path d="M232 62 V284 Q244 281 250 280 V60Z" fill="#fff" opacity=".25"/>
+<rect x="50" y="120" width="200" height="110" fill="var(--paper)"/>
+<text x="150" y="160" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="30" fill="var(--ink)" style="font-stretch:125%">MSCI</text>
+<text x="150" y="192" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="30" fill="var(--ink)" style="font-stretch:125%">WORLD</text>
+<text x="150" y="216" text-anchor="middle" font-size="13" fill="var(--ink)">environ 1 250 ingrédients</text>
+<g fill="var(--ink)"><rect x="70" y="245" width="3" height="24"/><rect x="76" y="245" width="1.5" height="24"/><rect x="80" y="245" width="4" height="24"/><rect x="87" y="245" width="2" height="24"/><rect x="92" y="245" width="1.5" height="24"/><rect x="96" y="245" width="3" height="24"/><rect x="102" y="245" width="1.5" height="24"/><rect x="106" y="245" width="4" height="24"/></g>
+<g class="lid"><ellipse cx="150" cy="60" rx="100" ry="18" fill="var(--grey)" stroke="var(--ink)" stroke-width="3"/><ellipse cx="150" cy="58" rx="80" ry="12" fill="none" stroke="var(--ink)" stroke-width="2" opacity=".5"/><rect x="138" y="42" width="24" height="10" rx="5" fill="var(--ink)"/></g>
+</svg>
+<p style="text-align:center"><button type="button" class="primary" id="openCan">Ouvrir la boîte</button></p>
+<div class="dots" id="dots" aria-label="Composition par pays"></div>
+<p class="note">Chaque point vaut 0,1 % du fonds. Poids par pays et top 3 au 30 octobre 2026, source: fiche MSCI World de MSCI.</p>
+</div>
+</div>
+<div>
+<div class="label">
+<h4>Valeurs nutritionnelles</h4>
+<div class="r th"><span>MSCI World, 1 part</span><b>100 %</b></div>
+<div class="r"><span>Entreprises</span><b>environ 1 250</b></div>
+<div class="r"><span>Pays (tous développés)</span><b>23</b></div>
+<div class="r"><span>dont États-Unis</span><b>72,8 %</b></div>
+<div class="r"><span>Apple + NVIDIA + Microsoft</span><b>15,0 %</b></div>
+<div class="r"><span>Pays émergents (Chine, Inde…)</span><b>0 %</b></div>
+<div class="r th"><span>Frais annuels d'un ETF qui le copie</span><b>souvent 0,1 à 0,4 %</b></div>
+<p class="small" style="margin:6px 0 0">Ingrédients: actions, dividendes réinvestis ou versés selon la version. Peut contenir des traces d'Amérique.</p>
+</div>
+<h3 style="margin-top:22px">Lire le nom d'un ETF</h3>
+<p class="small">Touche chaque mot du nom de l'ETF le plus connu sur MSCI World:</p>
+<div class="chips" id="chips"></div>
+<div class="decode" id="decode" aria-live="polite">Choisis un mot.</div>
+<p class="note">Ce que le nom ne dit pas: s'il est éligible au PEA. Celui-ci ne l'est pas. Des ETF MSCI World éligibles au PEA existent: ils passent par une réplication dite synthétique (un échange de performance avec une banque) pour respecter les règles du PEA.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+#capitalisation{background:var(--pack);color:var(--packink)}
+#capitalisation .lead,#capitalisation .small,#capitalisation .note{color:inherit;opacity:.8}
+#capitalisation .card{background:transparent;border-color:var(--packink)}
+#capitalisation .bars .t{background:rgba(127,127,127,.3)}#capitalisation .bars .t i{background:var(--packink)}
+#capitalisation input{accent-color:var(--red)}
+.jars{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:10px 0 18px}
+.jars figure{margin:0;text-align:center}.jars figcaption{font-weight:700}
+.jars svg{width:100%;max-width:220px;height:auto}
+@keyframes drop{0%{transform:translateY(-40px);opacity:0}20%{opacity:1}100%{transform:translateY(70px);opacity:0}}
+@keyframes out{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(60px,60px);opacity:0}}
+.coinA{animation:drop 2.2s infinite}.coinA.b{animation-delay:1.1s}
+.coinD{animation:out 2.2s infinite}.coinD.b{animation-delay:1.1s}
+</style>
+<section class="band" id="capitalisation"><div class="wrap grid2">
+<div>
+<h2>Capitalisant ou distribuant?</h2>
+<p class="lead">Les entreprises du fonds versent des dividendes. La question: qu'est-ce que l'ETF en fait?</p>
+<div class="jars">
+<figure><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M50 60 H150 V170 Q150 185 135 185 H65 Q50 185 50 170Z" fill="none" stroke="currentColor" stroke-width="5"/><rect x="58" y="110" width="84" height="66" rx="8" fill="var(--green)"/><rect x="44" y="48" width="112" height="14" rx="4" fill="currentColor"/><circle class="coinA" cx="100" cy="30" r="10" fill="var(--red)"/><circle class="coinA b" cx="100" cy="30" r="10" fill="var(--red)"/></svg><figcaption>Acc: les dividendes retombent dans le bocal</figcaption></figure>
+<figure><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M50 60 H150 V170 Q150 185 135 185 H65 Q50 185 50 170Z" fill="none" stroke="currentColor" stroke-width="5"/><rect x="58" y="120" width="84" height="56" rx="8" fill="var(--green)"/><rect x="44" y="48" width="112" height="14" rx="4" fill="currentColor"/><path d="M150 140 H175 V150" fill="none" stroke="currentColor" stroke-width="6"/><circle class="coinD" cx="175" cy="150" r="8" fill="var(--red)"/><circle class="coinD b" cx="175" cy="150" r="8" fill="var(--red)"/></svg><figcaption>Dist: ils sortent par le robinet, vers ton compte</figcaption></figure>
+</div>
+<p><b>Capitalisant (Acc, C)</b>: le fonds réinvestit les dividendes lui-même. Tu ne touches rien, le bocal grossit plus vite.</p>
+<p><b>Distribuant (Dist, D)</b>: le fonds te les verse. Sur un compte-titres, chaque versement est taxé tout de suite à 31,4 %, même si tu le réinvestis.</p>
+<p>Sur un compte-titres, un ETF capitalisant n'est taxé qu'à la vente: l'impôt est repoussé, et cet argent continue de travailler. <b>Dans un PEA ou une assurance-vie, aucune différence fiscale</b>: les dividendes restent à l'abri dans l'enveloppe.</p>
+</div>
+<div class="card">
+<h3>Le match sur un compte-titres</h3>
+<p class="small">10 000 € placés une fois, 7 % par an dont 1,8 % de dividendes, flat tax de 31,4 %, puis tout est vendu à la fin.</p>
+<div class="ctl"><div class="top"><label for="adY">Durée</label><output id="adYO" class="num"></output></div><input type="range" id="adY" min="5" max="40" step="1" value="25"></div>
+<div class="bars" id="adBars"></div>
+<p id="adTxt"></p>
+</div>
+</div></section>
+
+<style>
+.dchart{width:100%;height:280px;display:block}
+.fbox{background:var(--pack);color:var(--packink);border-radius:12px;padding:14px 16px;font-variant-numeric:tabular-nums;overflow-x:auto}
+.fbox .eq{font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(16px,2vw,21px);white-space:nowrap}
+.fbox .t1{color:#7fb3ff}.fbox .t2{color:#ffb86b}.fbox .t3{color:#ff7a5c}
+.stat{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
+.stat div span{display:block;font-size:13px;color:var(--mute)}
+</style>
+<section class="band" id="diversifier"><div class="wrap">
+<h2>Ne mets pas tous tes œufs dans le même panier.</h2>
+<p class="lead">Chaque action a deux sortes de risques. Le risque propre à l'entreprise (un scandale, un produit raté) disparaît quand tu en mélanges beaucoup. Le risque du marché tout entier (une récession) reste, quoi que tu fasses.</p>
+<div class="grid2">
+<div class="card">
+<h3>Le panier: ajoute des actions</h3>
+<p class="small">Exemple du cours de Portfolio Management: chaque action a une volatilité σ de 50 % par an, pondération égale 1/n, corrélation moyenne ρ̄ entre elles.</p>
+<div class="ctl"><div class="top"><label for="nS">Nombre d'actions</label><output id="nSO" class="num"></output></div><input type="range" id="nS" min="0" max="13" step="1" value="5"></div>
+<div class="ctl"><div class="top"><label for="rb">Corrélation moyenne ρ̄</label><output id="rbO" class="num"></output></div><input type="range" id="rb" min="0" max="1" step="0.05" value="0.3"></div>
+<div class="stat"><div><span>Risque du panier σ<sub>P</sub></span><b class="big" id="sP"></b></div><div><span>Plancher √ρ̄ × σ</span><b class="big" id="sF" style="color:var(--red)"></b></div></div>
+<svg class="dchart" id="nSvg" role="img" aria-label="Risque du portefeuille selon le nombre d'actions"></svg>
+<div class="fbox"><div class="eq">σ<sub>P</sub>² = σ² ÷ n + (n − 1) ÷ n × ρ̄ σ²</div><div class="small" style="color:inherit;opacity:.8">Quand n devient très grand, le premier terme tend vers 0: il reste ρ̄ σ², le risque de marché.</div></div>
+</div>
+<div class="card">
+<h3>Deux actifs: actions et obligations</h3>
+<p class="small">Exemple du chapitre 7 de Bodie, Kane et Marcus: un fonds obligataire D (rendement espéré 8 %, σ 12 %) et un fonds actions E (13 %, σ 20 %).</p>
+<div class="ctl"><div class="top"><label for="wD">Part en obligations w<sub>D</sub></label><output id="wDO" class="num"></output></div><input type="range" id="wD" min="0" max="100" step="5" value="40"></div>
+<div class="ctl"><div class="top"><label for="rho">Corrélation ρ<sub>DE</sub></label><output id="rhoO" class="num"></output></div><input type="range" id="rho" min="-1" max="1" step="0.05" value="0.3"></div>
+<div class="fbox" id="fTwo"></div>
+<svg class="dchart" id="twoSvg" role="img" aria-label="Ensemble des portefeuilles possibles entre obligations et actions"></svg>
+<p class="note">La courbe montre tous les mélanges possibles. Plus ρ est bas, plus elle se plie vers la gauche: tu gagnes du rendement sans ajouter de risque.</p>
+</div>
+</div>
+<p style="margin-top:22px"><b>Ce que ça veut dire pour toi:</b> un seul ETF MSCI World te donne déjà environ 1 250 entreprises. Ajouter tes 5 actions préférées par-dessus ne diversifie presque rien, ça concentre. Diversifier pour de vrai, c'est ajouter ce qui bouge différemment: d'autres régions (pays émergents), d'autres tailles (petites entreprises), d'autres classes d'actifs (obligations).</p>
+</div></section>
+
+<style>
+#vert{background:#d9ecdf;color:#10241a}
+:root[data-theme=dark] #vert{background:#10241a;color:#dcefe3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #vert{background:#10241a;color:#dcefe3}}
+#vert .card,#vert .label{background:transparent;border-color:currentColor}
+#vert .small,#vert .note{color:inherit;opacity:.8}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}
+@media(max-width:640px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.shelf button{border-radius:12px;padding:10px 6px;min-height:120px;display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;color:inherit;border-color:currentColor;font-size:13px;line-height:1.2}
+.shelf button.on{background:#10241a;color:#d9ecdf}
+:root[data-theme=dark] .shelf button.on{background:#dcefe3;color:#10241a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .shelf button.on{background:#dcefe3;color:#10241a}}
+.shelf svg{width:44px;height:56px}
+.meter{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px;align-items:center;margin:6px 0}
+.meter .p{display:flex;gap:4px}.meter .p i{flex:1;height:14px;border-radius:3px;border:2px solid currentColor}.meter .p i.f{background:currentColor}
+</style>
+<section class="band" id="vert"><div class="wrap">
+<h2>Le rayon vert.</h2>
+<p class="lead" style="color:inherit;opacity:.85">Tu peux investir en excluant certaines entreprises. Plus le filtre est strict, moins il reste d'entreprises dans la boîte, et plus ton ETF s'éloigne du marché. Choisis ton produit:</p>
+<div class="shelf" id="shelf"></div>
+<div class="grid2">
+<div class="label" id="greenLabel" aria-live="polite"></div>
+<div>
+<h3>Comment repérer le vrai vert</h3>
+<p><b>PAB ou CTB dans le nom</b>: ce sont deux étiquettes climat définies par l'Union européenne. PAB (aligné sur l'accord de Paris) impose une intensité carbone au moins 50 % plus basse que le marché au départ, puis une baisse de 7 % par an.</p>
+<p><b>SRI, ESG, Screened</b>: des filtres de l'indice (MSCI ou un autre). Lis la fiche pour savoir ce qui est exclu, ça varie beaucoup.</p>
+<p><b>Le label ISR</b>: un label public français, attribué au fonds.</p>
+<p><b>Un ETF vert reste un ETF actions</b>: même risque de krach que le marché. Et un ETF thématique (une seule industrie) est un pari, pas une diversification.</p>
+<p class="note">Une façon simple de faire: un cœur large (un MSCI World classique, ou sa version SRI ou PAB) et, si tu veux, un petit satellite thématique qui ne dépasse pas 10 % du total. Ce n'est pas un conseil, c'est une structure.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.timeline{width:100%;height:170px;display:block}
+.ladder .b{grid-template-columns:minmax(0,13em) minmax(0,1fr)}
+.wf{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.wf .l{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center}
+.wf .t{height:34px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--paper)}
+.wf .t i{display:block;height:100%;background:var(--green);transition:width .4s}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="obligations"><div class="wrap">
+<h2>Une obligation, c'est un prêt.</h2>
+<div class="grid2">
+<div>
+<p>Tu prêtes de l'argent à un État ou à une entreprise. En échange, tu reçois un intérêt fixe chaque année (le coupon) et tu récupères ta mise à la fin (l'échéance). Exemple: 1 000 € prêtés 5 ans à 4 %.</p>
+<svg class="timeline" id="tl" role="img" aria-label="Flux d'une obligation: 40 euros par an pendant 5 ans puis 1 040 euros"></svg>
+<p>Une obligation se revend avant l'échéance, à un prix qui bouge. Quand les taux du marché montent, les anciennes obligations à petit coupon valent moins: <b>taux en hausse, prix en baisse</b>. Si tu la gardes jusqu'au bout et que l'émetteur ne fait pas faillite, tu touches ce qui était prévu.</p>
+<h3>Qui est le plus sûr?</h3>
+<div class="bars ladder" id="ladder"></div>
+<p class="note">Les agences de notation (S&amp;P, Moody's, Fitch) notent les émetteurs. De AAA à BBB−: « investment grade ». BB+ et en dessous: « high yield », plus rémunérateur parce que plus risqué.</p>
+</div>
+<div class="card">
+<h3>La file d'attente de la faillite</h3>
+<p class="small">Quand une entreprise fait faillite, on vend ce qu'elle possède et on rembourse dans un ordre fixé: la séniorité. Les premiers servis prennent tout ce qu'ils peuvent avant les suivants. Les actionnaires passent en dernier.</p>
+<div class="ctl"><div class="top"><label for="rec">Ce que vaut l'entreprise à la liquidation</label><output id="recO" class="num"></output></div><input type="range" id="rec" min="0" max="100" step="1" value="55"></div>
+<div class="wf" id="wf"></div>
+<p class="note">Exemple simplifié, pour 100 € de dettes et de capitaux propres au total. Dans la vraie vie, le juge et les négociations peuvent changer cet ordre.</p>
+</div>
+</div>
+<h3 style="margin-top:28px">Comment en acheter</h3>
+<div class="how">
+<div class="card"><h3>ETF obligataire</h3><p>Des centaines d'obligations d'un coup (États de la zone euro, entreprises notées investment grade…). La façon la plus simple de diversifier. Sur compte-titres ou assurance-vie, pas sur PEA.</p></div>
+<div class="card"><h3>Obligation en direct</h3><p>Trade Republic propose une sélection d'environ 500 obligations d'États et d'entreprises, achetables dès 1 €. Tu choisis l'émetteur, l'échéance, le coupon. Sur compte-titres uniquement.</p></div>
+<div class="card"><h3>Fonds euros</h3><p>Dans une assurance-vie, le fonds euros est surtout investi en obligations et ton capital est garanti par l'assureur. Rendement modeste, peu de risque.</p></div>
+</div>
+<p class="note">Sur un compte-titres, les coupons sont taxés à la flat tax de 31,4 % l'année où tu les reçois.</p>
+</div></section>
+
+<style>
+#impots{background:var(--paper);border-block:2px solid var(--ink)}
+.tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:820px){.tickets{grid-template-columns:minmax(0,1fr)}}
+.ticket{background:#fffefb;color:#151515;padding:16px 16px 22px;position:relative;box-shadow:0 2px 0 rgba(0,0,0,.15);--z:radial-gradient(circle at 8px 0,transparent 7px,#fffefb 7.5px)}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:var(--z);background-size:16px 8px}
+.ticket h3{text-align:center;font-size:22px;margin-bottom:2px}
+.ticket .sub{text-align:center;font-size:13px;color:#555;margin-bottom:8px}
+.ticket .r span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.ticket .r{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:15px}
+.ticket hr{border:0;border-top:2px dashed #151515;margin:8px 0}
+.ticket .k{font-weight:800;font-size:18px}
+.ticket.best{outline:4px solid var(--red)}
+.ticket .stamp{position:absolute;top:10px;right:10px;background:var(--red);color:#fff;font-weight:800;font-size:12px;padding:2px 8px;border-radius:4px;transform:rotate(6deg)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--ink);border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin-top:26px}
+.facts div{background:var(--paper);padding:14px}
+.facts b{display:block;font-family:Archivo,sans-serif;font-stretch:115%;font-size:clamp(20px,2.4vw,28px)}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="impots"><div class="wrap">
+<h2>Le ticket de caisse: les impôts.</h2>
+<p class="lead">Tu ne paies d'impôt que sur ton gain, et seulement quand tu retires. Le taux dépend de l'enveloppe, c'est-à-dire du compte dans lequel tu ranges tes placements.</p>
+<div class="three">
+<div class="ctl"><div class="top"><label for="tV">Total versé</label><output id="tVO" class="num"></output></div><input type="range" id="tV" min="1000" max="150000" step="1000" value="36000"></div>
+<div class="ctl"><div class="top"><label for="tG">Plus-value au moment du retrait</label><output id="tGO" class="num"></output></div><input type="range" id="tG" min="0" max="150000" step="500" value="25000"></div>
+<div class="ctl"><div class="top"><label for="tY">Âge du placement</label><output id="tYO" class="num"></output></div><input type="range" id="tY" min="1" max="30" step="1" value="10"></div>
+</div>
+<div class="tickets" id="tickets"></div>
+<p class="note">Taux en vigueur depuis le 1er janvier 2026: flat tax de 31,4 % (12,8 % d'impôt sur le revenu + 18,6 % de prélèvements sociaux). L'assurance-vie garde 17,2 % de prélèvements sociaux. Assurance-vie après 8 ans: abattement de 4 600 € pour une personne seule et 7,5 % d'impôt au-delà, pour des versements sous 150 000 €. Simplifié: pas d'option pour le barème progressif.</p>
+<div class="facts">
+<div><span class="small">Plafond de versements du PEA</span><b>150 000 €</b></div>
+<div><span class="small">Âge pour ne plus payer d'impôt sur le revenu</span><b>5 ans</b></div>
+<div><span class="small">Prélèvements sociaux après 5 ans</span><b>18,6 %</b></div>
+<div><span class="small">Livret A depuis le 1er août 2026</span><b>1,7 % net</b></div>
+</div>
+<div class="three" style="margin-top:22px">
+<div><h3>PEA</h3><p>Un seul par personne, pour les actions européennes et les ETF éligibles (dont des MSCI World synthétiques). Pas d'obligations. Un retrait avant 5 ans clôture le plan. Ouvre-le tôt, même avec 1 €: c'est la date d'ouverture qui lance le compteur des 5 ans.</p></div>
+<div><h3>Compte-titres</h3><p>Tout est permis: ETF non éligibles au PEA, obligations, actions américaines. Pas de plafond. Mais chaque dividende, coupon ou plus-value vendue passe à 31,4 %. D'où l'intérêt des ETF capitalisants ici.</p></div>
+<div><h3>Livret A</h3><p>Ton matelas de sécurité, pas un placement: disponible tout de suite, sans impôt, plafonné à 22 950 €. Garde-y 3 à 6 mois de dépenses avant d'investir en bourse. Son taux est revu chaque 1er février et 1er août.</p></div>
+</div>
+</div></section>
+
+<style>
+#pea{background:#1f3cff;color:#fff}
+#pea .lead,#pea .note,#pea .small{color:#fff;opacity:.85}
+#pea a{color:#fff}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 28px}
+@media(max-width:860px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rules div{border:2px solid #fff;border-radius:12px;padding:12px 14px}
+.rules b{display:block;font-family:Archivo,sans-serif;font-stretch:115%;font-size:20px;line-height:1.1;margin-bottom:4px}
+.rules .yes{background:#fff;color:#1f3cff}
+.customs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:860px){.customs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.customs{grid-template-columns:minmax(0,1fr)}}
+.item{background:#fff;color:#151515;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.item .nm{font-weight:800;font-family:Archivo,sans-serif;font-stretch:110%;font-size:18px;line-height:1.15}
+.item .ds{font-size:14px;color:#555}
+.item .bt{display:flex;gap:6px;margin-top:auto}
+.item .bt button{flex:1;min-height:44px;padding:6px 8px;border-color:#151515;background:#fff;color:#151515}
+.item.done .bt button{opacity:.4}
+.item .ans{font-size:14px;line-height:1.4}
+.item.ok{box-shadow:inset 0 0 0 4px #13925a}.item.ko{box-shadow:inset 0 0 0 4px #ee3d17}
+.item .v{font-weight:800}.item.ok .v{color:#13925a}.item.ko .v{color:#c9300e}
+.famous{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:34px}
+@media(max-width:860px){.famous{grid-template-columns:minmax(0,1fr)}}
+.aum .b{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0}
+.aum .t{height:30px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden}.aum .t i{display:block;height:100%;background:#fff}
+.swap{background:#fff;color:#151515;border-radius:12px;overflow:hidden}
+.swap .r{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr);gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid #ddd;font-size:15px}
+.swap .r:last-child{border-bottom:0}
+.swap .r .ar{font-weight:900;color:#1f3cff}
+.swap .r small{display:block;color:#666;font-size:13px}
+.swap .h{background:#151515;color:#fff;font-weight:700}
+.myths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:960px){.myths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.myths{grid-template-columns:minmax(0,1fr)}}
+.myth{perspective:900px;min-height:200px;border:0;padding:0;background:transparent;border-radius:12px;text-align:left;font-weight:400;cursor:pointer}
+.myth .in{position:relative;display:block;width:100%;height:100%;min-height:200px;transition:transform .5s;transform-style:preserve-3d}
+.myth.flip .in{transform:rotateY(180deg)}
+.myth .f,.myth .k{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.myth .f{background:transparent;border:2px solid #fff;color:#fff}
+.myth .k{background:#fff;color:#151515;transform:rotateY(180deg);font-size:14px;line-height:1.4;overflow:auto}
+.myth .f b{font-family:Archivo,sans-serif;font-stretch:110%;font-size:18px;line-height:1.2}
+.myth .f span{margin-top:auto;font-size:13px;opacity:.8}
+.myth .k .v{font-family:Archivo,sans-serif;font-weight:900;font-size:18px}
+@media (prefers-reduced-motion:reduce){.myth .in{transition:none}}
+.green2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:760px){.green2{grid-template-columns:minmax(0,1fr)}}
+.green2 div{border:2px solid #fff;border-radius:12px;padding:12px 14px}
+</style>
+<section class="band" id="pea"><div class="wrap">
+<h2>La douane du PEA.</h2>
+<p class="lead">Pour des actions gardées longtemps, le PEA est l'enveloppe la moins taxée en France. En échange de l'avantage fiscal, l'État impose ce qui a le droit d'entrer: des actions d'entreprises européennes, et des fonds qui en contiennent au moins 75 %.</p>
+<div class="rules">
+<div class="yes"><b>Entre</b>Actions d'entreprises dont le siège est dans l'Union européenne, en Norvège, en Islande ou au Liechtenstein, et qui paient l'impôt sur les sociétés.</div>
+<div class="yes"><b>Entre aussi</b>Fonds et ETF investis à au moins 75 % en actions européennes. Y compris des ETF S&amp;P 500 ou MSCI World « synthétiques ».</div>
+<div><b>Refoulé</b>Actions américaines, britanniques (depuis le Brexit, le 1er janvier 2021) et suisses. Obligations. Crypto.</div>
+<div><b>Refoulé aussi</b>Les ETF physiques sur le monde ou les États-Unis, comme l'iShares Core MSCI World. Ils vont sur un compte-titres.</div>
+</div>
+<h3>Le tour de passe-passe synthétique</h3>
+<p style="max-width:80ch">Comment un ETF S&amp;P 500 peut-il être éligible à un plan réservé à l'Europe? Il achète réellement un panier d'actions européennes, puis signe un contrat d'échange (un « swap ») avec une banque: elle lui verse la performance du S&amp;P 500, il lui verse celle de son panier européen. Pour le fisc, le fonds détient des actions européennes. Pour toi, tu suis le S&amp;P 500. En juin 2026, Bercy a confirmé que ces ETF restent éligibles, après qu'un sénateur a soulevé la question.</p>
+
+<h3 style="margin-top:28px">À toi de jouer: PEA ou pas PEA?</h3>
+<p class="small" id="cuScore" aria-live="polite">15 produits à faire passer à la douane.</p>
+<div class="customs" id="customs"></div>
+
+<div class="famous">
+<div>
+<h3>Les ETF les plus gros du monde</h3>
+<p class="small">Encours en milliards de dollars, début juin 2026. Les trois copient le même indice: le S&amp;P 500.</p>
+<div class="aum" id="aum"></div>
+<p>Aucun n'est achetable sur ton appli, ni en PEA ni en compte-titres. Ces ETF sont domiciliés aux États-Unis et ne publient pas le document d'information clé (DIC) qu'exige la réglementation européenne PRIIPs pour être vendus aux particuliers. Les courtiers européens doivent donc bloquer l'ordre.</p>
+<p class="note">La bonne nouvelle: des versions européennes existent pour chaque grand indice, en compte-titres (ETF « UCITS » domiciliés en Irlande ou au Luxembourg) comme en PEA (versions synthétiques).</p>
+</div>
+<div>
+<h3>Le célèbre, et sa version PEA</h3>
+<div class="swap" id="swap"></div>
+<p class="note">Exemples pour savoir quoi taper dans la recherche de l'appli (le code ISIN est l'identifiant unique d'un fonds), pas des recommandations. Frais annuels indiqués par Finary et Avenue des Investisseurs en 2026. Vérifie toujours sur la fiche du fonds.</p>
+</div>
+</div>
+
+<h3 style="margin-top:34px">Les règles du PEA: mythe ou réalité?</h3>
+<p class="small">Touche une carte pour la retourner.</p>
+<div class="myths" id="myths"></div>
+
+<h3 style="margin-top:34px">Et le vert dans un PEA?</h3>
+<p style="max-width:80ch">C'est là que ça coince. Les ETF verts mondiaux (SRI, Paris-Aligned) sont presque tous physiques, donc refoulés. Et un ETF « Europe » n'est pas forcément éligible: il contient souvent des entreprises britanniques et suisses.</p>
+<div class="green2">
+<div><b>Zone euro verte</b><br>Des ETF zone euro avec étiquette climat Paris-Aligned existent et peuvent entrer dans un PEA, puisque toutes leurs entreprises sont européennes.</div>
+<div><b>États-Unis et émergents, version ESG</b><br>Amundi propose des versions PEA filtrées ESG, comme le PEA MSCI USA ESG Selection ou le PEA Emergent ESG Transition, toutes synthétiques.</div>
+<div><b>Le piège</b><br>Le BNP Paribas Easy Low Carbon 100 Europe PAB, un ETF climat européen connu, n'est pas éligible au PEA à cause de ses actions britanniques et suisses.</div>
+</div>
+<p class="note">Une solution souvent choisie: le cœur en PEA avec un ETF large, et la partie verte mondiale sur un compte-titres, en version capitalisante.</p>
+</div></section>
+
+<style>
+#historique{background:var(--pack);color:var(--packink)}
+#historique .lead,#historique .note,#historique .small{color:inherit;opacity:.8}
+#historique input{accent-color:var(--red)}
+#hSvg{width:100%;height:clamp(260px,38vw,400px);display:block}
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}
+@media(max-width:700px){.hstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hstats span{display:block;font-size:13px;opacity:.8}
+.hstats b{font-family:Archivo,sans-serif;font-stretch:110%;font-size:clamp(20px,2.6vw,30px);font-variant-numeric:tabular-nums}
+</style>
+<section class="band" id="historique"><div class="wrap">
+<h2>La vraie vie ne monte pas en ligne droite.</h2>
+<p class="lead">100 par mois dans le MSCI World à partir de l'année que tu choisis, jusqu'à fin 2025, avec les vrais rendements de chaque année. Les années rouges sont des années de baisse.</p>
+<div class="ctl" style="max-width:520px"><div class="top"><label for="hS">Je commence en</label><output id="hSO" class="num"></output></div><input type="range" id="hS" min="1970" max="2020" step="1" value="2000"></div>
+<div class="row" role="group" aria-label="Départs célèbres"><button type="button" data-h="2000" style="background:transparent;color:inherit;border-color:currentColor">Juste avant la bulle internet</button><button type="button" data-h="2007" style="background:transparent;color:inherit;border-color:currentColor">Juste avant 2008</button><button type="button" data-h="1985" style="background:transparent;color:inherit;border-color:currentColor">1985</button></div>
+<div class="hstats" id="hStats"></div>
+<svg id="hSvg" role="img" aria-label="Valeur du portefeuille et sommes versées année par année"></svg>
+<p class="note">Données: rendements annuels bruts du MSCI World en dollars, dividendes réinvestis (Wikipédia, d'après MSCI), avant frais et impôts. Simplification: versements répartis dans l'année. En euros, le chemin change: le MSCI World en euros a mis environ 13 ans et demi à retrouver son sommet d'août 2000, après une chute de près de 56 % (backtest Curvo). Investir chaque mois aide: tu achètes plus de parts quand c'est bas.</p>
+</div></section>
+
+<style>
+.steps{counter-reset:s;display:grid;gap:12px;margin-top:16px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:14px 16px}
+.step .n{counter-increment:s;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;font-size:20px}
+.step .n::before{content:counter(s)}
+.step h3{margin-bottom:4px}.step p{margin:0}
+.no{background:var(--pack);color:var(--packink);border-radius:14px;padding:18px}
+.no ul{margin:8px 0 0;padding-left:20px}.no li{margin:4px 0}
+</style>
+<section class="band" id="demarrer"><div class="wrap grid2">
+<div>
+<h2>Ton premier plan, en cinq étapes.</h2>
+<div class="steps">
+<div class="step"><span class="n" aria-hidden="true"></span><div><h3>Remplis ton matelas</h3><p>3 à 6 mois de dépenses sur un Livret A. L'argent dont tu as besoin dans moins de 5 ans n'a rien à faire en bourse.</p></div></div>
+<div class="step"><span class="n" aria-hidden="true"></span><div><h3>Ouvre un PEA</h3><p>Sur Trade Republic, il faut ta résidence fiscale en France et l'IBAN français de l'app. Le PEA s'ouvre en quelques minutes, même avec 1 €.</p></div></div>
+<div class="step"><span class="n" aria-hidden="true"></span><div><h3>Choisis un ETF large</h3><p>Vérifie quatre choses sur sa fiche: éligible PEA, indice large (monde, ou ses versions SRI ou PAB si tu veux du vert), frais annuels bas, encours de plusieurs centaines de millions.</p></div></div>
+<div class="step"><span class="n" aria-hidden="true"></span><div><h3>Programme un plan d'épargne</h3><p>Un montant fixe, une date fixe chaque mois. Trade Republic ne prend pas de frais sur les plans d'épargne en PEA. Tu n'as plus à choisir le bon moment.</p></div></div>
+<div class="step"><span class="n" aria-hidden="true"></span><div><h3>Oublie-le (presque)</h3><p>Regarde une fois par an. Augmente le montant quand ton salaire augmente. Ne vends pas pendant un krach: c'est le moment où ton plan achète moins cher.</p></div></div>
+</div>
+</div>
+<div>
+<div class="no">
+<h3>Le rayon interdit aux débutants</h3>
+<p style="margin:0">Ces produits sont dans l'app, à portée de pouce. Ils servent à couvrir des risques ou à spéculer avec un effet de levier: tu peux perdre plus vite que tu ne gagnes.</p>
+<ul><li>CFD, turbos, warrants, produits à levier</li><li>Options d'achat ou de vente (calls, puts)</li><li>Crypto en grosse part de ton épargne</li><li>Une poignée d'actions « sûres » à la place d'un ETF</li></ul>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>Ma checklist</h3>
+<label class="chk"><input type="checkbox" id="c1"> J'ai mon épargne de précaution</label>
+<label class="chk"><input type="checkbox" id="c2"> J'ai ouvert mon PEA (même avec 1 €)</label>
+<label class="chk"><input type="checkbox" id="c3"> J'ai choisi un ETF large, éligible PEA, peu cher</label>
+<label class="chk"><input type="checkbox" id="c4"> Mon plan mensuel tourne tout seul</label>
+<p class="small" id="ckTxt"></p>
+</div>
+</div>
+</div></section>
+
+<style>
+#quiz{background:#c9300e;color:#fff}
+#quiz .q{background:#fff;color:#151515;border-radius:14px;padding:16px;margin:12px 0}
+#quiz .q p{font-weight:700}
+#quiz .q button{margin:4px 6px 4px 0;background:#fff;color:#151515;border-color:#151515}
+#quiz .q button.ok{background:#13925a;color:#fff;border-color:#13925a}
+#quiz .q button.ko{background:#151515;color:#fff}
+#quiz .why{font-size:15px;margin-top:6px}
+</style>
+<section class="band" id="quiz"><div class="wrap">
+<h2>Passage en caisse: le quiz.</h2>
+<p id="score" class="lead" style="color:#fff" aria-live="polite">7 questions. Réponds pour voir ton score.</p>
+<div id="qz"></div>
+</div></section>
+
+<style>
+footer{font-size:14px}
+footer ul{padding-left:18px;columns:2;column-gap:32px}@media(max-width:700px){footer ul{columns:1}}
+footer li{margin:4px 0;break-inside:avoid}
+</style>
+<footer class="band" id="sources"><div class="wrap">
+<h3>Sources et précautions</h3>
+<p><a href="filtre.html"><b>Le rayon ETF: filtre les ETF selon tes contraintes →</b></a></p>
+<p>Ce site est pédagogique. Ce n'est pas un conseil en investissement: investir en bourse comporte un risque de perte en capital, et les performances passées ne prédisent pas les futures. Chiffres vérifiés en décembre 2026.</p>
+<ul>
+<li><a href="https://www.msci.com/indexes/index/990100">MSCI, fiche de l'indice MSCI World</a> (pays, top 3, nombre d'entreprises)</li>
+<li><a href="https://en.wikipedia.org/wiki/MSCI_World">Wikipédia, rendements annuels du MSCI World</a></li>
+<li><a href="https://curvo.eu/backtest/en/market-index/msci-world?currency=eur">Curvo, MSCI World en euros</a> (pire baisse)</li>
+<li><a href="https://www.lafinancepourtous.com/pratique/placements/pea/la-fiscalite-applicable-au-pea">La finance pour tous, fiscalité du PEA</a></li>
+<li><a href="https://placement.meilleurtaux.com/placement-financier/actualites/2026-avril/flat-tax-a-31-4-ce-qui-change-depuis-janvier-2026.html">Meilleurtaux, flat tax à 31,4 %</a></li>
+<li><a href="https://www.info.gouv.fr/actualite/augmentation-du-taux-du-livret-a-a-compter-du-1er-aout-2026">Gouvernement, taux du Livret A au 1er août 2026</a></li>
+<li><a href="https://support.traderepublic.com/fr-fr/3295-Ouverture-de-PEA">Trade Republic, ouverture d'un PEA</a></li>
+<li><a href="https://www.moneyvox.fr/placement/actualites/96416/obligations-a-5-et-plus-passer-son-premier-ordre-avec-trade-republic">MoneyVox, obligations sur Trade Republic</a></li>
+<li><a href="https://www.etfstream.com/news/blackrock-s-clean-energy-etf-hits-three-year-low">ETF Stream, ETF énergie propre</a></li>
+<li><a href="https://www.economie.gouv.fr/particuliers/gerer-mon-argent/gerer-mon-budget-et-mon-epargne/quest-ce-que-le-plan-depargne-en">Ministère de l'Économie, le PEA</a></li>
+<li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2385">Service-public, PEA Jeune</a></li>
+<li><a href="https://cms.law/en/fra/news-information/brexit-et-titres-britanniques">CMS, Brexit et titres britanniques</a></li>
+<li><a href="https://cms.law/fr/fra/legal-updates/bercy-rassure-sur-l-eligibilite-des-etf-synthetiques-extra-europeens-au-pea">CMS, ETF synthétiques et PEA (2026)</a></li>
+<li><a href="https://www.impots.gouv.fr/international-particulier/questions/puis-je-garder-mon-pea-plan-depargne-en-actions">Impots.gouv, PEA et départ à l'étranger</a></li>
+<li><a href="https://finary.com/fr/blog/bourse/etf/etf-pea">Finary, ETF éligibles au PEA</a></li>
+<li><a href="https://avenuedesinvestisseurs.fr/meilleurs-etf-pea/">Avenue des Investisseurs, Amundi PEA Global</a></li>
+<li><a href="https://www.etf.com/sections/features/voo-becomes-first-1-trillion-etf">ETF.com, VOO à 1 000 milliards</a></li>
+<li><a href="https://finorum.com/fr/etf-us-en-europe-priips-ucits/">Finorum, pourquoi les ETF américains sont bloqués</a></li>
+<li>Bodie, Kane et Marcus, Investments, 13e éd., chapitre 7 (diversification)</li>
+</ul>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
+const eur=n=>(n<0?'−':'')+nf.format(Math.abs(Math.round(n)))+' €';
+const pc=(x,d=1)=>(x<0?'−':'')+new Intl.NumberFormat('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}).format(Math.abs(x*100))+' %';
+const k=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' M':n>=1e3?Math.round(n/1e3)+' k':String(Math.round(n));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const W=el=>el.clientWidth||600, H=el=>el.clientHeight||300;
+const PFU=.314, PS=.186, PS_AV=.172;
+
+/* ---------- Simulateur ---------- */
+const st={env:'PEA',kind:'Acc',revealed:false,prog:1};
+try{st.revealed=localStorage.getItem('re_rev')==='1'}catch(e){}
+function simulate(p){
+  let V=p.init,basis=p.init,inv=p.init,invR=p.init,L=p.init;const rm=Math.pow(1+p.r-p.fee,1/12)-1,lm=Math.pow(1.017,1/12)-1;
+  const def=t=>p.infl?Math.pow(1.02,t):1;const pts=[{t:0,inv:invR,V,L}];
+  for(let m=1;m<=p.yrs*12;m++){
+    if(p.crash&&m===(p.crashY-1)*12+1)V*=.6;
+    V=(V+p.m)*(1+rm);L=(L+p.m)*(1+lm);inv+=p.m;basis+=p.m;invR+=p.m/def((m-1)/12);
+    if(m%12===0){
+      if(p.env==='CTO'&&p.kind==='Dist'){const D=.018*V,tx=D*PFU;V-=tx;basis+=D-tx}
+      const t=m/12;pts.push({t,inv:invR,V:V/def(t),L:L/def(t)});
+    }
+  }
+  const rate=p.env==='PEA'?(p.yrs>=5?PS:PFU):PFU, tax=Math.max(0,V-basis)*rate, d=def(p.yrs);
+  return{pts,V:V/d,tax:tax/d,net:(V-tax)/d,inv:invR,L:L/d,rate};
+}
+function params(){return{m:+$('m').value,yrs:+$('yrs').value,r:+$('r').value/100,init:+$('init').value,fee:+$('fee').value/100,env:st.env,kind:st.kind,infl:$('infl').checked,crash:$('crash').checked,crashY:+$('crashY').value}}
+function drawSim(){
+  const p=params(),s=simulate(p),svg=$('simSvg'),w=W(svg),h=H(svg),pl=48,pr=14,pt=14,pb=28;
+  const showL=$('livret').checked,g=+$('guess').value;
+  let ymax=Math.max(...s.pts.map(d=>Math.max(st.revealed?d.V:0,d.inv,showL?d.L:0)),g,1)*1.08;
+  const x=t=>pl+(w-pl-pr)*t/p.yrs,y=v=>pt+(h-pt-pb)*(1-v/ymax);
+  const line=(f)=>s.pts.map((d,i)=>(i?'L':'M')+x(d.t).toFixed(1)+' '+y(f(d)).toFixed(1)).join('');
+  const area=f=>line(f)+`L${x(p.yrs)} ${y(0)}L${x(0)} ${y(0)}Z`;
+  let o='';
+  for(let i=0;i<=4;i++){const v=ymax/1.08*i/4,yy=y(v);o+=`<line x1="${pl}" x2="${w-pr}" y1="${yy}" y2="${yy}" stroke="var(--soft)"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" font-size="12" fill="var(--mute)">${k(v)}</text>`}
+  const step=w<520?(p.yrs>20?10:p.yrs>8?5:p.yrs>4?2:1):(p.yrs>30?10:p.yrs>12?5:p.yrs>5?2:1);
+  for(let t=0;t<=p.yrs;t+=step)o+=`<text x="${x(t)}" y="${h-8}" text-anchor="${t===p.yrs?'end':t?'middle':'start'}" font-size="12" fill="var(--mute)">${t?t+' ans':'0'}</text>`;
+  const cw=(w-pl-pr)*(st.revealed?st.prog:0);
+  o+=`<defs><clipPath id="cl"><rect x="${pl}" y="0" width="${cw}" height="${h}"/></clipPath></defs>`;
+  o+=`<g clip-path="url(#cl)"><path d="${area(d=>d.V)}" fill="var(--green)" opacity=".9"/></g>`;
+  o+=`<path d="${area(d=>d.inv)}" fill="var(--grey)"/>`;
+  o+=`<g clip-path="url(#cl)"><path d="${line(d=>d.V)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/></g>`;
+  if(showL)o+=`<path d="${line(d=>d.L)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`;
+  const last=s.pts[s.pts.length-1],lx=x(last.t);
+  const q=s.pts[Math.max(1,Math.floor(s.pts.length*.85))];if(q&&y(0)-y(q.inv)>22)o+=`<text x="${x(q.t)}" y="${(y(0)+y(q.inv))/2+5}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">Ce que tu verses</text>`;
+  if(st.revealed&&st.prog>=1)o+=`<text x="${lx-6}" y="${Math.max(pt+14,y(last.V)-8)}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">Ce que ça vaut: ${eur(last.V)}</text>`;
+  if(showL)o+=`<text x="${lx-6}" y="${Math.min(h-pb-6,y(last.L)+24)}" text-anchor="end" font-size="12" fill="var(--ink)">Livret A: ${eur(last.L)}</text>`;
+  if(p.crash&&p.crashY<=p.yrs)o+=`<line x1="${x(p.crashY-1)}" x2="${x(p.crashY-1)}" y1="${pt}" y2="${y(0)}" stroke="var(--red)" stroke-width="2"/><text x="${x(p.crashY-1)+4}" y="${pt+12}" font-size="12" font-weight="700" fill="var(--red)">krach</text>`;
+  o+=`<line x1="${pl}" x2="${w-pr}" y1="${y(g)}" y2="${y(g)}" stroke="var(--red)" stroke-width="2" stroke-dasharray="2 4"/><text x="${pl+6}" y="${y(g)-6}" font-size="12" font-weight="700" fill="var(--red)">Ton pari: ${eur(g)}</text>`;
+  svg.innerHTML=o;
+  const hid=!st.revealed;
+  $('totals').innerHTML=[['Tu verses',s.inv],['Ça vaut',hid?null:s.V],['Impôts à la sortie',hid?null:-s.tax],['Tu gardes',hid?null:s.net]].map((a,i)=>`<div class="${i===3?'net':''}"><span>${a[0]}</span><b>${a[1]===null?'?':eur(a[1])}</b></div>`).join('');
+  return s;
+}
+function upd(){
+  const p=params();
+  $('mO').textContent=eur(p.m);$('yrsO').textContent=p.yrs+' ans';$('rO').textContent=pc(p.r,1);$('initO').textContent=eur(p.init);$('feeO').textContent=pc(p.fee,2);
+  $('crashY').max=p.yrs;const gm=Math.max(10000,Math.round((p.init+p.m*12*p.yrs)*5/1000)*1000);if(+$('guess').max!==gm)$('guess').max=gm;$('crashYO').textContent=$('crashY').value;$('guessO').textContent=eur(+$('guess').value);
+  document.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===+$('r').value));
+  $('kAcc').disabled=$('kDist').disabled=st.env==='PEA';
+  const s=drawSim();
+  if(st.revealed){const g=+$('guess').value,e=(g-s.V)/s.V;$('guessRes').textContent=`Ton pari: ${eur(g)}. Réalité: ${eur(s.V)} avant impôts. ${Math.abs(e)<.1?'Bien vu.':e<0?'Tu as sous-estimé de '+pc(-e,0)+': c\'est l\'effet des intérêts composés.':'Tu as surestimé de '+pc(e,0)+'.'}`}
+}
+function reveal(){
+  st.revealed=true;try{localStorage.setItem('re_rev','1')}catch(e){}
+  $('reveal').textContent='Refaire un pari';
+  if(reduce){st.prog=1;upd();return}
+  const t0=performance.now();st.prog=0;
+  const f=now=>{st.prog=Math.min(1,(now-t0)/1400);upd();if(st.prog<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+}
+$('reveal').addEventListener('click',()=>{if(st.revealed&&$('reveal').textContent==='Refaire un pari'){st.revealed=false;try{localStorage.removeItem('re_rev')}catch(e){};$('reveal').textContent='Révéler la courbe';$('guessRes').textContent='';upd();return}reveal()});
+['m','yrs','r','init','fee','infl','livret','crash','crashY','guess'].forEach(id=>$(id).addEventListener('input',upd));
+document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{$('r').value=b.dataset.r;upd()}));
+const seg=(a,b,key,va,vb)=>{$(a).addEventListener('click',()=>{st[key]=va;$(a).classList.add('on');$(b).classList.remove('on');upd()});$(b).addEventListener('click',()=>{st[key]=vb;$(b).classList.add('on');$(a).classList.remove('on');upd()})};
+seg('envPEA','envCTO','env','PEA','CTO');seg('kAcc','kDist','kind','Acc','Dist');
+if(st.revealed)$('reveal').textContent='Refaire un pari';
+
+/* ---------- Course ---------- */
+const fv=(m,yrs,r=.07)=>{const i=Math.pow(1+r,1/12)-1,n=yrs*12;return m*(Math.pow(1+i,n)-1)/i*(1+i)};
+function race(){
+  const a=+$('raceAge').value,A=fv(100,44),B=fv(100,65-a),mx=A;$('raceAgeO').textContent=a+' ans';
+  $('raceBars').innerHTML=[['Départ à 21 ans',A,'g',100*44*12],['Départ à '+a+' ans',B,'r',100*(65-a)*12]].map(d=>`<div class="b"><span>${d[0]}</span><span class="t"><i class="${d[2]}" style="width:${(d[1]/mx*100).toFixed(1)}%"></i></span><b class="num">${eur(d[1])}</b></div><div class="small" style="margin:-4px 0 6px">dont versé: ${eur(d[3])}</div>`).join('');
+  $('raceTxt').innerHTML=`Attendre ${a-21} ans coûte <span class="tag">${eur(A-B)}</span> à 65 ans. Pour rattraper, il faudrait verser <b>${eur(100*A/B)} par mois</b> au lieu de 100 €.`;
+}
+$('raceAge').addEventListener('input',race);
+
+/* ---------- ETF ---------- */
+const C=[['États-Unis',728,'var(--red)','72,8 %'],['Japon',57,'var(--ink)','5,7 %'],['Royaume-Uni',35,'var(--green)','3,5 %'],['Canada',34,'#d99a1e','3,4 %'],['Suisse',23,'#6b7bd6','2,3 %'],['Autres pays (dont France, Allemagne, Australie…)',123,'var(--grey)','12,2 %']];
+let di=0;$('dots').innerHTML=C.map(c=>`<div class="grp"><div class="gl"><span>${c[0]}</span><span>${c[3]}</span></div><div class="gd">${Array.from({length:c[1]},()=>`<i style="--c:${c[2]};--d:${(reduce?0:Math.min(di++,700)*1.4)}ms"></i>`).join('')}</div></div>`).join('');
+const openCan=()=>{const b=$('etfBox'),o=!b.classList.contains('opened');b.classList.toggle('opened',o);$('openCan').textContent=o?'Refermer la boîte':'Ouvrir la boîte'};
+$('openCan').addEventListener('click',openCan);$('can').addEventListener('click',openCan);$('can').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCan()}});
+const N=[['iShares','L\'émetteur: la marque d\'ETF de BlackRock, le plus gros gestionnaire d\'actifs du monde. Amundi, Xtrackers, BNP Paribas, Vanguard font la même chose.'],['Core','La gamme « de base » d\'iShares, avec les frais les plus bas. Juste du marketing de rayon.'],['MSCI World','L\'indice copié. C\'est le mot le plus important: il dit ce qu\'il y a dans la boîte.'],['UCITS','La norme européenne qui encadre les fonds vendus aux particuliers: règles de diversification, de transparence et de garde des titres.'],['ETF','Exchange Traded Fund: fonds coté en bourse, qui s\'achète et se vend comme une action pendant la journée.'],['USD','La devise de référence du fonds, pas celle avec laquelle tu achètes. Tu paies en euros. Le risque de change vient des entreprises américaines qu\'il contient, pas de ce mot.'],['(Acc)','Capitalisant: les dividendes sont réinvestis dans le fonds. Version distribuante: (Dist). Chez d\'autres émetteurs: C ou D.']];
+$('chips').innerHTML=N.map((n,i)=>`<button type="button" data-n="${i}">${n[0]}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));const n=N[+b.dataset.n];$('decode').innerHTML=`<b>${n[0]}</b>: ${n[1]}`});
+
+/* ---------- Acc / Dist ---------- */
+function ad(){
+  const y=+$('adY').value;$('adYO').textContent=y+' ans';
+  const acc=10000*Math.pow(1.07,y),accNet=acc-(acc-10000)*PFU;
+  let V=10000,basis=10000;for(let i=0;i<y;i++){V*=1.07;const D=.018*V/1.07*1.0,tx=D*PFU;V-=tx;basis+=D-tx}
+  const distNet=V-Math.max(0,V-basis)*PFU,mx=accNet;
+  $('adBars').innerHTML=[['Capitalisant',accNet],['Distribuant',distNet]].map(d=>`<div class="b"><span>${d[0]}</span><span class="t"><i style="width:${(d[1]/mx*100).toFixed(1)}%"></i></span><b class="num">${eur(d[1])}</b></div>`).join('');
+  $('adTxt').innerHTML=`Après impôts, le capitalisant te laisse <span class="tag">${eur(accNet-distNet)}</span> de plus, soit ${pc((accNet-distNet)/distNet,1)}.`;
+}
+$('adY').addEventListener('input',ad);
+
+/* ---------- Diversification ---------- */
+const NS=[1,2,3,4,5,10,15,20,30,50,75,100,200,500],SIG=.5;
+const sp=(n,r)=>Math.sqrt(SIG*SIG/n+(n-1)/n*r*SIG*SIG);
+function div1(){
+  const n=NS[+$('nS').value],r=+$('rb').value,svg=$('nSvg'),w=W(svg),h=H(svg),pl=44,pr=12,pt=12,pb=34;
+  $('nSO').textContent=n;$('rbO').textContent=r.toFixed(2).replace('.',',');$('sP').textContent=pc(sp(n,r),1);$('sF').textContent=pc(Math.sqrt(r)*SIG,1);
+  const lx=v=>pl+(w-pl-pr)*Math.log(v)/Math.log(500),y=v=>pt+(h-pt-pb)*(1-v/.55);
+  let o='';[0,.1,.2,.3,.4,.5].forEach(v=>o+=`<line x1="${pl}" x2="${w-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--soft)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v*100} %</text>`);
+  [1,5,10,50,100,500].forEach(v=>o+=`<text x="${lx(v)}" y="${h-14}" text-anchor="middle" font-size="12" fill="var(--mute)">${v}</text>`);
+  o+=`<text x="${(pl+w-pr)/2}" y="${h-1}" text-anchor="middle" font-size="12" fill="var(--mute)">nombre d'actions</text>`;
+  let d='';for(let i=0;i<=120;i++){const v=Math.exp(Math.log(500)*i/120);d+=(i?'L':'M')+lx(v).toFixed(1)+' '+y(sp(v,r)).toFixed(1)}
+  o+=`<line x1="${pl}" x2="${w-pr}" y1="${y(Math.sqrt(r)*SIG)}" y2="${y(Math.sqrt(r)*SIG)}" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 4"/><text x="${w-pr}" y="${y(Math.sqrt(r)*SIG)+16}" text-anchor="end" font-size="12" font-weight="700" fill="var(--red)">risque de marché: impossible à enlever</text>`;
+  o+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="${lx(n)}" cy="${y(sp(n,r))}" r="8" fill="var(--red)" stroke="var(--paper)" stroke-width="3"/>`;
+  svg.innerHTML=o;
+}
+const ED=.08,EE=.13,SD=.12,SE=.20;
+function div2(){
+  const w1=+$('wD').value/100,w2=1-w1,r=+$('rho').value,svg=$('twoSvg'),w=W(svg),h=H(svg),pl=44,pr=12,pt=12,pb=34;
+  $('wDO').textContent=Math.round(w1*100)+' %';$('rhoO').textContent=r.toFixed(2).replace('.',',');
+  const a=w1*w1*SD*SD,b=w2*w2*SE*SE,c=2*w1*w2*r*SD*SE,v=a+b+c,s=Math.sqrt(Math.max(0,v)),E=w1*ED+w2*EE;
+  const f=x=>x.toFixed(4).replace('.',',');
+  $('fTwo').innerHTML=`<div class="eq">σ<sub>P</sub>² = <span class="t1">w<sub>D</sub>²σ<sub>D</sub>²</span> + <span class="t2">w<sub>E</sub>²σ<sub>E</sub>²</span> + <span class="t3">2w<sub>D</sub>w<sub>E</sub>ρσ<sub>D</sub>σ<sub>E</sub></span></div><div class="eq">σ<sub>P</sub>² = <span class="t1">${f(a)}</span> + <span class="t2">${f(b)}</span> + <span class="t3">${f(c)}</span> = ${f(v)}</div><div style="margin-top:6px">Risque σ<sub>P</sub> = <b>${pc(s,1)}</b> · Rendement espéré E(r<sub>P</sub>) = <b>${pc(E,1)}</b></div>`;
+  const X=x=>pl+(w-pl-pr)*x/.22,Y=v=>pt+(h-pt-pb)*(1-(v-.07)/.065);
+  let o='';[0,.05,.1,.15,.2].forEach(x=>o+=`<text x="${X(x)}" y="${h-14}" text-anchor="middle" font-size="12" fill="var(--mute)">${x*100} %</text>`);
+  [.08,.10,.12].forEach(v=>o+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--soft)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${Math.round(v*100)} %</text>`);
+  o+=`<text x="${(pl+w-pr)/2}" y="${h-1}" text-anchor="middle" font-size="12" fill="var(--mute)">risque σ</text>`;
+  let d='';for(let i=0;i<=100;i++){const q=i/100,ss=Math.sqrt(Math.max(0,q*q*SD*SD+(1-q)**2*SE*SE+2*q*(1-q)*r*SD*SE)),ee=q*ED+(1-q)*EE;d+=(i?'L':'M')+X(ss).toFixed(1)+' '+Y(ee).toFixed(1)}
+  o+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+  o+=`<text x="${X(SD)+8}" y="${Y(ED)+4}" font-size="12" font-weight="700" fill="var(--ink)">100 % obligations</text><text x="${X(SE)-8}" y="${Y(EE)-8}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">100 % actions</text>`;
+  o+=`<circle cx="${X(s)}" cy="${Y(E)}" r="8" fill="var(--red)" stroke="var(--paper)" stroke-width="3"/>`;
+  svg.innerHTML=o;
+}
+['nS','rb'].forEach(id=>$(id).addEventListener('input',div1));['wD','rho'].forEach(id=>$(id).addEventListener('input',div2));
+
+/* ---------- Rayon vert ---------- */
+const G=[
+{n:'MSCI World classique',ex:'Rien n\'est exclu: pétrole, armes, tabac, tout le marché.',k:'environ 1 250 entreprises',d:5,v:1,e:1,pea:'Versions éligibles au PEA: oui, synthétiques.'},
+{n:'ESG Screened',ex:'Exclut les armes controversées, le tabac, le charbon thermique, les sables bitumineux et les entreprises qui violent gravement les principes du Pacte mondial de l\'ONU.',k:'presque tout le MSCI World',d:5,v:2,e:1,pea:'Versions éligibles au PEA: rares.'},
+{n:'SRI (ISR)',ex:'Garde environ le quart le mieux noté en ESG dans chaque secteur, en plus d\'exclusions strictes.',k:'quelques centaines d\'entreprises',d:3,v:3,e:3,pea:'Versions éligibles au PEA: quelques-unes, synthétiques.'},
+{n:'Climat Paris-Aligned (PAB)',ex:'Règle européenne: intensité carbone au moins 50 % plus basse que le marché au départ, puis −7 % par an. Exclut le charbon et, au-delà de seuils, le pétrole et le gaz. Souvent combiné avec SRI.',k:'quelques centaines d\'entreprises',d:3,v:4,e:3,pea:'Versions éligibles au PEA: quelques-unes.'},
+{n:'Thématique énergie propre',ex:'Seulement des entreprises du solaire, de l\'éolien, de l\'hydrogène… Un seul secteur. Le plus gros ETF européen du genre a perdu environ la moitié de sa valeur entre janvier 2021 et l\'été 2023.',k:'une centaine d\'entreprises d\'un seul secteur',d:1,v:5,e:5,pea:'Satellite, pas cœur de portefeuille.'}];
+const can=(lv)=>`<svg viewBox="0 0 44 56" aria-hidden="true"><ellipse cx="22" cy="8" rx="16" ry="4" fill="currentColor"/><path d="M6 8 V48 Q22 54 38 48 V8Z" fill="currentColor" opacity=".85"/><rect x="6" y="20" width="32" height="18" fill="${['#ee3d17','#9cc9a9','#5fae7c','#2f8c57','#13692f'][lv]}"/>${lv?`<path d="M22 34 C14 30 15 23 22 22 C29 23 30 30 22 34Z" fill="#fff"/>`:''}</svg>`;
+$('shelf').innerHTML=G.map((g,i)=>`<button type="button" data-g="${i}">${can(i)}<span>${g.n}</span></button>`).join('');
+const pips=n=>`<span class="p">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`;
+function green(i){
+  const g=G[i];document.querySelectorAll('#shelf button').forEach(b=>b.classList.toggle('on',+b.dataset.g===i));
+  $('greenLabel').innerHTML=`<h4>${g.n}</h4><div class="r th"><span>Contenu</span><b>${g.k}</b></div><p style="margin:8px 0">${g.ex}</p><div class="meter"><span>Diversification</span>${pips(g.d)}</div><div class="meter"><span>Exigence verte</span>${pips(g.v)}</div><div class="meter"><span>Écart avec le marché</span>${pips(g.e)}</div><p class="small" style="margin:8px 0 0">${g.pea}</p>`;
+}
+$('shelf').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)green(+b.dataset.g)});
+
+/* ---------- Obligations ---------- */
+function tl(){
+  const svg=$('tl'),w=W(svg),h=H(svg),pl=34,pr=24,x=i=>pl+(w-pl-pr)*i/5,base=h-34;
+  let o=`<line x1="${pl}" x2="${w-pr}" y1="${base}" y2="${base}" stroke="var(--ink)" stroke-width="2"/>`;
+  o+=`<rect x="${x(0)-14}" y="${base}" width="28" height="22" rx="3" fill="var(--red)"/><text x="${x(0)-16}" y="${base-8}" font-size="12" font-weight="700" fill="var(--ink)">−1 000</text><text x="${x(0)}" y="${h-2}" text-anchor="middle" font-size="12" fill="var(--mute)">départ</text>`;
+  for(let i=1;i<=5;i++){o+=`<text x="${x(i)}" y="${h-2}" text-anchor="middle" font-size="12" fill="var(--mute)">an ${i}</text>`;
+    const hh=i<5?16:110;o+=`<rect x="${x(i)-14}" y="${base-hh}" width="28" height="${hh}" rx="3" fill="var(--green)"/><text x="${x(i)}" y="${base-hh-6}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${i<5?'+40':'+1 040'}</text>`}
+  svg.innerHTML=o;
+}
+$('ladder').innerHTML=[['Livret A, fonds euros (capital garanti)',96],['État très bien noté (AAA, AA)',88],['Entreprise investment grade',72],['Entreprise high yield',45],['Action',25]].map(d=>`<div class="b"><span>${d[0]}</span><span class="t"><i class="g" style="width:${d[1]}%"></i></span></div>`).join('')+'<p class="small">Barres: niveau de sécurité indicatif, du plus sûr au plus risqué. Plus c\'est sûr, moins ça rapporte.</p>';
+const L=[['Dette sécurisée',35],['Dette senior non sécurisée',35],['Dette subordonnée',15],['Actionnaires',15]];
+function wf(){
+  let left=+$('rec').value;$('recO').textContent=left+' €';
+  $('wf').innerHTML=L.map(l=>{const got=Math.min(l[1],left);left-=got;const p=got/l[1];return `<div class="l"><span>${l[0]}</span><span class="t"><i style="width:${(p*100).toFixed(0)}%;${p<1?'background:var(--red)':''}"></i></span><b class="num">${pc(p,0)}</b></div>`}).join('')+'<p class="small" style="margin:4px 0 0">Pourcentage récupéré par chaque groupe.</p>';
+}
+$('rec').addEventListener('input',wf);
+
+/* ---------- Impôts ---------- */
+function tax(){
+  const V=+$('tV').value,Gn=+$('tG').value,Y=+$('tY').value;$('tVO').textContent=eur(V);$('tGO').textContent=eur(Gn);$('tYO').textContent=Y+(Y>1?' ans':' an');
+  const T=[
+   {n:'PEA',sub:Y>=5?'plus de 5 ans: pas d\'impôt sur le revenu':'moins de 5 ans: flat tax, et le plan est clôturé',ir:Y>=5?0:Gn*.128,ps:Gn*PS},
+   {n:'Compte-titres',sub:'flat tax, quel que soit l\'âge',ir:Gn*.128,ps:Gn*PS},
+   {n:'Assurance-vie',sub:Y>=8?'plus de 8 ans: abattement de 4 600 €':'moins de 8 ans: flat tax à 30 %',ir:Y>=8?Math.max(0,Gn-4600)*.075:Gn*.128,ps:Gn*PS_AV}];
+  const min=Math.min(...T.map(t=>t.ir+t.ps));
+  $('tickets').innerHTML=T.map(t=>{const tot=t.ir+t.ps,best=tot===min&&Gn>0;return `<div class="ticket${best?' best':''}">${best?'<span class="stamp">le moins cher</span>':''}<h3>${t.n}</h3><div class="sub">${t.sub}</div><hr><div class="r"><span>Versé</span><span>${eur(V)}</span></div><div class="r"><span>Plus-value</span><span>${eur(Gn)}</span></div><hr><div class="r"><span>Impôt sur le revenu</span><span>${eur(-t.ir)}</span></div><div class="r"><span>Prélèvements sociaux</span><span>${eur(-t.ps)}</span></div><div class="r"><span>Total impôts</span><span>${Gn?pc(tot/Gn,1):'0 %'}</span></div><hr><div class="r k"><span>Tu récupères</span><span>${eur(V+Gn-tot)}</span></div></div>`}).join('');
+}
+['tV','tG','tY'].forEach(id=>$(id).addEventListener('input',tax));
+
+/* ---------- PEA ---------- */
+const CU=[
+['LVMH','Action, siège en France',1,'Entreprise française qui paie l\'impôt sur les sociétés: elle entre.'],
+['Nestlé','Action, siège en Suisse',0,'La Suisse n\'est ni dans l\'Union européenne ni dans l\'Espace économique européen.'],
+['ASML','Action, siège aux Pays-Bas',1,'Pays-Bas: Union européenne. Elle entre.'],
+['Apple','Action, siège aux États-Unis',0,'Hors d\'Europe: compte-titres uniquement.'],
+['AstraZeneca','Action, siège au Royaume-Uni',0,'Depuis le 1er janvier 2021, les entreprises britanniques ne sont plus éligibles.'],
+['Equinor','Action, siège en Norvège',1,'La Norvège n\'est pas dans l\'UE, mais elle est dans l\'Espace économique européen: elle entre.'],
+['Ferrari','Action, société de droit néerlandais',1,'Ferrari N.V. est une société néerlandaise: Union européenne, elle entre.'],
+['Novo Nordisk','Action, siège au Danemark',1,'Le Danemark est dans l\'UE, même sans l\'euro.'],
+['iShares Core MSCI World (Acc)','ETF physique, domicilié en Irlande',0,'Il détient vraiment environ 73 % d\'actions américaines: sous les 75 % d\'Europe exigés.'],
+['Amundi PEA Monde (MSCI World)','ETF synthétique',1,'Même indice que le précédent, mais via un swap: il entre.'],
+['Amundi PEA S&P 500','ETF synthétique',1,'Le S&P 500 en PEA, grâce au swap.'],
+['VOO (Vanguard S&P 500)','ETF domicilié aux États-Unis',0,'Ni PEA ni compte-titres: pas de DIC, donc bloqué pour les particuliers européens.'],
+['Obligation d\'État française','Obligation',0,'Le PEA, c\'est « actions » dans le nom: pas d\'obligations.'],
+['Bitcoin','Crypto-actif',0,'Pas une action d\'entreprise européenne.'],
+['BNP Paribas Easy Low Carbon 100 Europe PAB','ETF climat « Europe », physique',0,'Le piège: il contient des entreprises britanniques et suisses, donc il n\'est pas éligible.']];
+let cuOk=0,cuN=0;
+$('customs').innerHTML=CU.map((c,i)=>`<div class="item" data-c="${i}"><div class="nm">${c[0]}</div><div class="ds">${c[1]}</div><div class="ans" hidden></div><div class="bt"><button type="button" data-v="1">PEA</button><button type="button" data-v="0">Pas PEA</button></div></div>`).join('');
+$('customs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const it=b.closest('.item');if(it.classList.contains('done'))return;const c=CU[+it.dataset.c],good=+b.dataset.v===c[2];
+  it.classList.add('done',good?'ok':'ko');const a=it.querySelector('.ans');a.hidden=false;a.innerHTML=`<span class="v">${good?'Bien vu':'Raté'}: ${c[2]?'éligible':'pas éligible'}.</span> ${c[3]}`;cuN++;if(good)cuOk++;
+  $('cuScore').textContent=cuN<CU.length?`${cuOk} sur ${cuN} pour l'instant.`:`Score de douanier: ${cuOk} sur ${CU.length}.`});
+$('aum').innerHTML=[['VOO',1000,'Vanguard'],['IVV',860,'iShares'],['SPY',786,'State Street, le doyen (1993)']].map(d=>`<div class="b"><span><b>${d[0]}</b></span><span class="t"><i style="width:${d[1]/10}%"></i></span><b class="num">${d[1]===1000?'1 000':d[1]} Md$</b></div><div class="small" style="margin:-4px 0 4px">${d[2]}</div>`).join('');
+$('swap').innerHTML='<div class="r h"><span>Le célèbre</span><span></span><span>Une version PEA</span></div>'+[
+['MSCI World','iShares MSCI World Swap PEA','IE0002XZSHO1 · 0,20 %/an'],
+['MSCI World','Amundi PEA Monde (MSCI World)','FR001400U5Q4 · 0,20 %/an'],
+['S&P 500','Amundi PEA S&P 500','FR0011871128 · 0,12 %/an'],
+['Nasdaq-100','Amundi PEA Nasdaq-100','FR0011871110 · 0,30 %/an'],
+['MSCI ACWI (monde + émergents)','Amundi PEA Global (MSCI ACWI), lancé en juillet 2026','FR0014017NX3 · 0,30 %/an']].map(r=>`<div class="r"><span>${r[0]}</span><span class="ar" aria-hidden="true">→</span><span>${r[1]}<small>${r[2]}</small></span></div>`).join('');
+const MY=[
+['On peut avoir deux PEA pour doubler le plafond.','Mythe','Un seul PEA par personne. Un couple peut en avoir deux, un chacun. Tu peux ajouter un PEA-PME, mais le total des versements des deux reste plafonné à 225 000 €.'],
+['Le plafond de 150 000 €, c\'est la valeur maximale du PEA.','Mythe','C\'est un plafond de versements. Si tes 150 000 € deviennent 400 000 €, aucun problème: les gains ne comptent pas.'],
+['À 19 ans, encore rattaché(e) aux impôts de mes parents, je peux ouvrir un PEA.','Réalité','C\'est le PEA Jeune, pour les 18-25 ans rattachés au foyer fiscal des parents, avec un plafond de 20 000 € tant que dure le rattachement. Il devient un PEA classique ensuite, et le compteur des 5 ans a déjà commencé.'],
+['Si je retire 100 € avant 5 ans, je perds tout l\'avantage.','Réalité','Un retrait avant 5 ans clôture le plan, gains imposés à la flat tax. Exceptions sans impôt sur le revenu: licenciement, invalidité, mise à la retraite anticipée, création ou reprise d\'entreprise.'],
+['Après 5 ans, je peux retirer une partie et continuer à verser.','Réalité','Depuis la loi PACTE (2019), les retraits partiels après 5 ans ne bloquent plus les versements. Seuls les prélèvements sociaux s\'appliquent au gain retiré.'],
+['Si je change de banque, je repars à zéro pour les 5 ans.','Mythe','Un PEA se transfère en entier sans perdre sa date d\'ouverture. Les frais de transfert sont plafonnés à 150 € au total.'],
+['Si je pars vivre à l\'étranger, mon PEA est fermé.','Mythe','Depuis 2012, tu peux le garder, sauf si tu pars dans un État ou territoire jugé non coopératif par la France. En revanche, impossible d\'en ouvrir un depuis l\'étranger.'],
+['Si j\'achète par erreur une action non éligible, rien ne se passe.','Mythe','Un titre non éligible dans le plan peut entraîner sa clôture, avec les impôts qui vont avec. En général, l\'appli bloque l\'achat, mais c\'est à toi de rester vigilant.']];
+$('myths').innerHTML=MY.map((m,i)=>`<button type="button" class="myth" aria-pressed="false"><span class="in"><span class="f"><b>${m[0]}</b><span>Mythe ou réalité?</span></span><span class="k"><span class="v">${m[1]}</span>${m[2]}</span></span></button>`).join('');
+$('myths').addEventListener('click',e=>{const b=e.target.closest('.myth');if(!b)return;const f=!b.classList.contains('flip');b.classList.toggle('flip',f);b.setAttribute('aria-pressed',f)});
+
+/* ---------- Historique ---------- */
+const R={1970:-1.98,1971:19.56,1972:23.55,1973:-14.51,1974:-24.48,1975:34.5,1976:14.71,1977:5,1978:18.22,1979:12.67,1980:27.72,1981:-3.3,1982:11.27,1983:23.28,1984:5.77,1985:41.77,1986:42.8,1987:16.76,1988:23.95,1989:17.19,1990:-16.52,1991:18.97,1992:-4.66,1993:23.13,1994:5.58,1995:21.32,1996:14,1997:16.23,1998:24.8,1999:25.34,2000:-12.92,2001:-16.52,2002:-19.54,2003:33.76,2004:15.25,2005:10.02,2006:20.65,2007:9.57,2008:-40.33,2009:30.79,2010:12.34,2011:-5.02,2012:16.54,2013:27.37,2014:5.5,2015:-.32,2016:8.15,2017:23.07,2018:-8.2,2019:28.4,2020:16.5,2021:22.35,2022:-17.73,2023:24.42,2024:19.19,2025:21.6};
+function hist(){
+  const s0=+$('hS').value;$('hSO').textContent=s0;
+  let V=0,I=0,under=0,worst=0,wy=s0,peak=0,dd=0;const P=[];
+  for(let y=s0;y<=2025;y++){const r=R[y]/100;V=V*(1+r)+1200*Math.sqrt(1+r);I+=1200;if(V<I)under++;if(r<worst){worst=r;wy=y}peak=Math.max(peak,V);dd=Math.min(dd,V/peak-1);P.push({y,V,I,r})}
+  $('hStats').innerHTML=[['Versé',nf.format(I)+' $'],['Valeur fin 2025',nf.format(Math.round(V))+' $'],['Pire année',pc(worst,1)+' ('+wy+')'],['Années sous ta mise',under+' sur '+P.length]].map(a=>`<div><span>${a[0]}</span><b>${a[1]}</b></div>`).join('');
+  const svg=$('hSvg'),w=W(svg),h=H(svg),pl=48,pr=12,pt=14,pb=26,n=P.length,mx=Math.max(...P.map(p=>Math.max(p.V,p.I)))*1.08;
+  const x=i=>pl+(w-pl-pr)*(i+.5)/n,y=v=>pt+(h-pt-pb)*(1-v/mx),bw=Math.max(2,(w-pl-pr)/n*.7);
+  let o='';for(let i=0;i<=4;i++){const v=mx/1.08*i/4;o+=`<line x1="${pl}" x2="${w-pr}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".15"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".7">${k(v)}</text>`}
+  P.forEach((p,i)=>{o+=`<rect x="${x(i)-bw/2}" y="${y(p.V)}" width="${bw}" height="${y(0)-y(p.V)}" fill="${p.r<0?'var(--red)':'var(--green)'}"/>`});
+  o+=`<path d="${P.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p.I).toFixed(1)).join('')}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  const li=Math.max(0,Math.floor(n*.06));o+=`<text x="${x(li)}" y="${Math.max(pt+12,y(P[li].I)-10)}" font-size="12" font-weight="700" fill="currentColor">ce que tu as versé</text>`;
+  const step=n>40?10:n>15?5:n>6?2:1;P.forEach((p,i)=>{if((p.y-s0)%step===0)o+=`<text x="${x(i)}" y="${h-6}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">${p.y}</text>`});
+  svg.innerHTML=o;
+}
+$('hS').addEventListener('input',hist);
+document.querySelectorAll('[data-h]').forEach(b=>b.addEventListener('click',()=>{$('hS').value=b.dataset.h;hist()}));
+
+/* ---------- Checklist ---------- */
+const ck=()=>{const n=['c1','c2','c3','c4'].filter(i=>$(i).checked).length;$('ckTxt').textContent=n===4?'Tout est en place. Maintenant, le plus dur: ne rien faire.':n+' sur 4.';try{localStorage.setItem('re_ck',JSON.stringify(['c1','c2','c3','c4'].map(i=>$(i).checked)))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('re_ck')||'null');if(s)['c1','c2','c3','c4'].forEach((i,j)=>$(i).checked=!!s[j])}catch(e){}
+['c1','c2','c3','c4'].forEach(i=>$(i).addEventListener('change',ck));
+
+/* ---------- Quiz ---------- */
+const Q=[
+['Sur un PEA de plus de 5 ans, quel impôt paies-tu sur tes gains quand tu retires?',['31,4 %','18,6 % de prélèvements sociaux','Rien du tout'],1,'Après 5 ans, plus d\'impôt sur le revenu, mais les prélèvements sociaux (18,6 % depuis 2026) restent dus.'],
+['Ton ETF est capitalisant et logé dans un PEA. Les dividendes sont-ils taxés chaque année?',['Oui, à 31,4 %','Non'],1,'Dans un PEA, rien n\'est taxé tant que tu ne retires pas. La différence Acc/Dist compte surtout sur un compte-titres.'],
+['Tu as un ETF MSCI World. Tu ajoutes 5 actions américaines célèbres. Ton portefeuille est…',['Plus diversifié','Plus concentré'],1,'Ces entreprises sont déjà dans le MSCI World, souvent en tête. Tu augmentes leur poids.'],
+['Les taux d\'intérêt montent. Le prix de ton obligation à coupon fixe…',['Monte','Baisse','Ne bouge pas'],1,'Les nouvelles obligations paient plus: la tienne doit baisser de prix pour rester attractive.'],
+['En cas de faillite, qui est remboursé en premier?',['Les actionnaires','La dette subordonnée','La dette sécurisée'],2,'La dette sécurisée passe d\'abord, les actionnaires en dernier.'],
+['Tu peux mettre des actions Nestlé dans ton PEA?',['Oui, c\'est européen','Non'],1,'La Suisse n\'est ni dans l\'Union européenne ni dans l\'Espace économique européen: Nestlé reste dehors.'],
+['100 € par mois pendant 30 ans à 7 %: environ combien à la fin?',['36 000 €','70 000 €','120 000 €'],2,'Tu verses 36 000 €. Les intérêts composés font le reste: environ 118 000 € avant impôts.']];
+let got=0,done=0;
+$('qz').innerHTML=Q.map((q,i)=>`<div class="q" data-q="${i}"><p>${q[0]}</p><div>${q[1].map((a,j)=>`<button type="button" data-a="${j}">${a}</button>`).join('')}</div><div class="why" hidden>${q[3]}</div></div>`).join('');
+$('qz').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const box=b.closest('.q');if(box.dataset.done)return;box.dataset.done=1;const q=Q[+box.dataset.q],a=+b.dataset.a;
+  box.querySelectorAll('[data-a]').forEach(x=>{if(+x.dataset.a===q[2])x.classList.add('ok');else if(x===b)x.classList.add('ko')});box.querySelector('.why').hidden=false;done++;if(a===q[2])got++;
+  $('score').textContent=done<Q.length?`${got} bonne${got>1?'s':''} réponse${got>1?'s':''} sur ${done}.`:`Score final: ${got} sur ${Q.length}. ${got>=5?'Tu peux passer en caisse.':'Repasse par les rayons qui t\'ont piégé.'}`});
+
+/* ---------- Init ---------- */
+function all(){upd();race();ad();div1();div2();green(0);tl();wf();tax();hist();ck()}
+all();
+const ro=new ResizeObserver(()=>{drawSim();div1();div2();tl();hist()});
+['simSvg','nSvg','twoSvg','tl','hSvg'].forEach(id=>ro.observe($(id)));
+}
+</script>
+
+</body>
+</html>
