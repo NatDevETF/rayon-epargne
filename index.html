@@ -7,15 +7,15 @@
 <meta name="description" content="Guide interactif en français pour apprendre à investir: simulateur d'épargne mensuelle avec intérêts composés, ETF et indices, capitalisant ou distribuant, diversification, ETF verts, obligations, frais des ETF et des plateformes (calculateurs), où ouvrir son compte, ce qui a le droit d'entrer dans un PEA (jeu de la douane, ETF célèbres et leurs versions PEA, règles en mythe ou réalité) et fiscalité PEA, compte-titres et assurance-vie. Chaque rayon a son jouet: curseurs, graphiques, données historiques du MSCI World et un quiz. Style épicerie illustrée, avec étiquettes de produits et tickets de caisse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#e3e1dd;--paper:#f7f6f3;--ink:#131313;--mute:#5b5954;--grey:#bdb9b2;--red:#ee3d17;--green:#13925a;--pack:#151515;--packink:#f7f6f3;--soft:#d3d0ca}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121211;--paper:#1d1c1a;--ink:#edebe6;--mute:#a4a099;--grey:#4b4945;--red:#ff5b37;--green:#35c47e;--pack:#edebe6;--packink:#151515;--soft:#2a2926}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#121211;--paper:#1d1c1a;--ink:#edebe6;--mute:#a4a099;--grey:#4b4945;--red:#ff5b37;--green:#35c47e;--pack:#edebe6;--packink:#151515;--soft:#2a2926}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,"Arial Narrow",Inter,sans-serif;font-stretch:125%;font-weight:800;line-height:1.05;margin:0 0 .4em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",Figtree,sans-serif;font-stretch:125%;font-weight:800;line-height:1.05;margin:0 0 .4em}
 h1{font-size:clamp(34px,5.6vw,56px)}h2{font-size:clamp(30px,4.4vw,48px)}h3{font-size:clamp(19px,2.2vw,23px);font-stretch:110%}
 p{margin:0 0 1em;max-width:68ch}a{color:inherit}
 .band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
@@ -36,7 +36,7 @@ button:hover{background:var(--soft)}button.on,button.primary{background:var(--in
 .tag{display:inline-block;background:var(--red);color:#fff;font-weight:800;padding:2px 10px;border-radius:6px;font-family:Archivo,sans-serif;font-stretch:110%}
 .small{font-size:14px;color:var(--mute)}
 .note{font-size:14px;color:var(--mute);margin-top:8px}
-svg text{font-family:Inter,system-ui,sans-serif}
+svg text{font-family:Figtree,system-ui,sans-serif}
 .label{border:3px solid var(--ink);background:var(--paper);padding:12px 14px;font-size:15px}
 .label h4{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:22px;margin:0;border-bottom:8px solid var(--ink);padding-bottom:4px}
 .label .r{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ink);padding:5px 0}
@@ -65,13 +65,13 @@ svg text{font-family:Inter,system-ui,sans-serif}
   const ns='http://www.w3.org/2000/svg',ov=document.createElement('div');ov.id='intro';ov.setAttribute('aria-hidden','true');
   ov.innerHTML=`<div class="box"><svg viewBox="0 0 200 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path id="iAx" d="M30 22 V172 H186" stroke="var(--mute)" stroke-width="2.5"/>
-<text id="iTy" x="34" y="18" font-size="10" fill="var(--mute)" stroke="none" font-family="Inter,sans-serif">prix</text>
-<text id="iTx" x="186" y="186" font-size="10" fill="var(--mute)" stroke="none" text-anchor="end" font-family="Inter,sans-serif">taux</text>
+<text id="iTy" x="34" y="18" font-size="10" fill="var(--mute)" stroke="none" font-family="Figtree,sans-serif">prix</text>
+<text id="iTx" x="186" y="186" font-size="10" fill="var(--mute)" stroke="none" text-anchor="end" font-family="Figtree,sans-serif">taux</text>
 <path id="iCv" stroke="var(--ink)" stroke-width="5"/>
 <path id="iTg" stroke="var(--red)" stroke-width="5"/>
 <path id="iB2" stroke="var(--red)" stroke-width="5"/>
-<text id="iLc" x="104" y="118" font-size="11" font-weight="700" fill="var(--ink)" stroke="none" font-family="Inter,sans-serif" opacity="0">convexité</text>
-<text id="iLd" x="84" y="168" font-size="11" font-weight="700" fill="var(--red)" stroke="none" font-family="Inter,sans-serif" opacity="0">duration</text>
+<text id="iLc" x="104" y="118" font-size="11" font-weight="700" fill="var(--ink)" stroke="none" font-family="Figtree,sans-serif" opacity="0">convexité</text>
+<text id="iLd" x="84" y="168" font-size="11" font-weight="700" fill="var(--red)" stroke="none" font-family="Figtree,sans-serif" opacity="0">duration</text>
 </svg><div class="wm">Le rayon épargne</div></div><div class="skip">Touche pour passer</div>`;
   document.body.prepend(ov);document.documentElement.style.overflow='hidden';
   const $=id=>ov.querySelector('#'+id),cv=$('iCv'),tg=$('iTg'),b2=$('iB2');
@@ -178,7 +178,7 @@ details.opts .in{padding:4px 16px 16px;display:grid;grid-template-columns:minmax
 <style>
 #composes{background:var(--paper);border-block:2px solid var(--ink)}
 .formula{font-family:Archivo,sans-serif;font-stretch:100%;font-weight:700;font-size:clamp(18px,2.4vw,26px);background:var(--pack);color:var(--packink);border-radius:12px;padding:16px 18px;overflow-x:auto;white-space:nowrap}
-.formula small{display:block;font-family:Inter,sans-serif;font-weight:400;font-size:14px;white-space:normal;opacity:.8;margin-top:6px}
+.formula small{display:block;font-family:Figtree,sans-serif;font-weight:400;font-size:14px;white-space:normal;opacity:.8;margin-top:6px}
 .race .b{grid-template-columns:minmax(0,10em) minmax(0,1fr) auto}
 .big{font-family:Archivo,sans-serif;font-stretch:115%;font-weight:900;font-size:clamp(28px,4vw,44px);line-height:1;font-variant-numeric:tabular-nums}
 </style>
