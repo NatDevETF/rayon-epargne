@@ -49,6 +49,60 @@ svg text{font-family:Inter,system-ui,sans-serif}
 </style>
 </head>
 <body>
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;cursor:pointer;transition:opacity .5s,transform .6s cubic-bezier(.7,0,.3,1)}
+#intro.out{opacity:0;transform:translateY(-4%);pointer-events:none}
+#intro .box{display:flex;flex-direction:column;align-items:center;gap:6px}
+#intro svg{width:min(62vw,340px);height:auto;overflow:visible}
+#intro .wm{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(26px,5vw,44px);line-height:1;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+#intro .wm.on{opacity:1;transform:none}
+#intro .skip{position:absolute;bottom:18px;font-size:13px;color:var(--mute)}
+</style>
+<script>
+(()=>{
+  let seen=false;try{seen=sessionStorage.getItem('re_intro')==='1';sessionStorage.setItem('re_intro','1')}catch(e){}
+  if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const ns='http://www.w3.org/2000/svg',ov=document.createElement('div');ov.id='intro';ov.setAttribute('aria-hidden','true');
+  ov.innerHTML=`<div class="box"><svg viewBox="0 0 200 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path id="iAx" d="M30 22 V172 H186" stroke="var(--mute)" stroke-width="2.5"/>
+<text id="iTy" x="34" y="18" font-size="10" fill="var(--mute)" stroke="none" font-family="Inter,sans-serif">prix</text>
+<text id="iTx" x="186" y="186" font-size="10" fill="var(--mute)" stroke="none" text-anchor="end" font-family="Inter,sans-serif">taux</text>
+<path id="iCv" stroke="var(--ink)" stroke-width="5"/>
+<path id="iTg" stroke="var(--red)" stroke-width="5"/>
+<path id="iB2" stroke="var(--red)" stroke-width="5"/>
+<text id="iLc" x="104" y="118" font-size="11" font-weight="700" fill="var(--ink)" stroke="none" font-family="Inter,sans-serif" opacity="0">convexité</text>
+<text id="iLd" x="84" y="168" font-size="11" font-weight="700" fill="var(--red)" stroke="none" font-family="Inter,sans-serif" opacity="0">duration</text>
+</svg><div class="wm">Le rayon épargne</div></div><div class="skip">Touche pour passer</div>`;
+  document.body.prepend(ov);document.documentElement.style.overflow='hidden';
+  const $=id=>ov.querySelector('#'+id),cv=$('iCv'),tg=$('iTg'),b2=$('iB2');
+  const CURVE='M30 40 C40 80, 55 110, 80 125 C105 140, 140 155, 178 160',EURO='M153 59 C116.5 22.4, 54 48.3, 54 100 C54 151.7, 116.5 177.6, 153 141';
+  const TAN=[30,95,140,161],BAR=[36,88,130,88],BAR2=[36,112,122,112];
+  const nums=s=>s.match(/-?[\d.]+/g).map(Number),A=nums(CURVE),B=nums(EURO);
+  const mk=n=>`M${n[0]} ${n[1]} C${n[2]} ${n[3]}, ${n[4]} ${n[5]}, ${n[6]} ${n[7]} C${n[8]} ${n[9]}, ${n[10]} ${n[11]}, ${n[12]} ${n[13]}`;
+  const line=p=>`M${p[0]} ${p[1]} L${p[2]} ${p[3]}`,lerp=(a,b,t)=>a+(b-a)*t;
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=t=>Math.max(0,Math.min(1,t));
+  cv.setAttribute('d',CURVE);const L=cv.getTotalLength();cv.style.strokeDasharray=L;
+  let done=false,t0=null;
+  const end=()=>{if(done)return;done=true;ov.classList.add('out');document.documentElement.style.overflow='';setTimeout(()=>ov.remove(),650)};
+  ov.addEventListener('click',end);addEventListener('keydown',end,{once:true});
+  const f=now=>{if(done)return;if(t0===null)t0=now;const t=(now-t0)/1000;
+    // 1. courbe convexe qui se dessine
+    cv.style.strokeDashoffset=L*(1-ease(cl(t/0.9)));
+    // 2. tangente = duration
+    const g=ease(cl((t-0.8)/0.4));const tn=[80-(80-TAN[0])*g,125-(125-TAN[1])*g,80+(TAN[2]-80)*g,125+(TAN[3]-125)*g];
+    // 3. morphing vers le symbole euro
+    const m=ease(cl((t-1.5)/0.8));
+    if(m>0){cv.style.strokeDasharray='none';cv.setAttribute('d',mk(A.map((v,i)=>lerp(v,B[i],m))))}
+    tg.setAttribute('d',line(tn.map((v,i)=>lerp(v,BAR[i],m))));
+    const lab=cl((t-1.0)/0.3)*(1-cl((t-1.5)/0.3));$('iLc').setAttribute('opacity',lab);$('iLd').setAttribute('opacity',lab);
+    const ax=1-cl((t-1.5)/0.4);['iAx','iTy','iTx'].forEach(id=>$(id).setAttribute('opacity',ax));
+    const w=cl((t-2.1)/0.35);b2.setAttribute('d',line([BAR2[0],BAR2[1],lerp(BAR2[0],BAR2[2],ease(w)),BAR2[3]]));b2.setAttribute('opacity',w>0?1:0);
+    if(t>2.3)ov.querySelector('.wm').classList.add('on');
+    if(t>3.3)return end();
+    requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+})();
+</script>
 
 <style>
 nav.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--ink)}
